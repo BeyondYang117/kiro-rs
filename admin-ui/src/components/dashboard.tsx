@@ -48,7 +48,7 @@ import {
 } from '@/hooks/use-credentials'
 import { forceRefreshToken } from '@/api/credentials'
 import { usePageBalances } from '@/hooks/use-page-balances'
-import { extractErrorMessage } from '@/lib/utils'
+import { extractErrorMessage, getHttpStatus, isAdminAuthError } from '@/lib/utils'
 
 interface DashboardProps {
   onLogout: () => void
@@ -608,18 +608,31 @@ export function Dashboard({ onLogout, onShowLogs, onShowSettings }: DashboardPro
   }
 
   if (error) {
+    const authError = isAdminAuthError(error)
+    const status = getHttpStatus(error)
+    const guidance =
+      status === 429
+        ? '管理鉴权失败次数过多，约 60 秒内会暂时拒绝（含正确密钥）。请稍候再重新登录，勿连续重试。'
+        : status === 401
+          ? '管理密钥无效或已轮换。请重新登录并使用当前配置中的 adminApiKey。'
+          : null
     return (
       <div className="min-h-screen flex items-center justify-center bg-background p-4">
         <Card className="w-full max-w-md">
           <CardContent className="pt-6 text-center">
             <div className="text-red-500 mb-4">加载失败</div>
-            <p className="text-muted-foreground mb-4">{(error as Error).message}</p>
+            <p className="text-muted-foreground mb-2">{extractErrorMessage(error)}</p>
+            {guidance && (
+              <p className="text-sm text-muted-foreground mb-4">{guidance}</p>
+            )}
             <div className="space-x-2">
-              <Button onClick={() => refetch()}>重试</Button>
-              <Button variant="outline" onClick={onShowLogs}>
-                查看调用日志
-              </Button>
-              <Button variant="outline" onClick={handleLogout}>
+              {!authError && <Button onClick={() => refetch()}>重试</Button>}
+              {!authError && (
+                <Button variant="outline" onClick={onShowLogs}>
+                  查看调用日志
+                </Button>
+              )}
+              <Button variant={authError ? 'default' : 'outline'} onClick={handleLogout}>
                 重新登录
               </Button>
             </div>

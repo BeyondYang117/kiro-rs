@@ -3,7 +3,7 @@ import { useQuery } from '@tanstack/react-query'
 import { ArrowLeft, RefreshCw, LogOut, Download, Moon, Sun } from 'lucide-react'
 import { toast } from 'sonner'
 import { getLogs, getLog, type DebugJson, type LogFilters, type LogRecord, type UpstreamResponseDiagnostics, type UpstreamRequestDiagnostics } from '@/api/logs'
-import { extractErrorMessage } from '@/lib/utils'
+import { extractErrorMessage, getHttpStatus, isAdminAuthError } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Badge } from '@/components/ui/badge'
@@ -173,7 +173,7 @@ export function RequestLogs({ onBack, onLogout }: { onBack: () => void; onLogout
           ['平均耗时', summary ? formatDuration(Math.round(summary.averageDurationMs)) : '—', '从接收请求到响应结束'],
         ].map(([title, value, caption]) => <Card key={title}><CardHeader className="pb-2"><CardTitle className="text-sm text-muted-foreground">{title}</CardTitle></CardHeader><CardContent><div className="text-2xl font-semibold">{value}</div><p className="mt-1 text-xs text-muted-foreground">{caption}</p></CardContent></Card>)}
       </div>
-      {error ? <Card><CardContent className="py-8 text-center"><p className="mb-4 text-destructive">{extractErrorMessage(error)}</p><Button onClick={() => refetch()}>重试</Button></CardContent></Card> :
+      {error ? <Card><CardContent className="py-8 text-center space-y-3"><p className="text-destructive">{extractErrorMessage(error)}</p>{getHttpStatus(error) === 429 && <p className="text-sm text-muted-foreground">管理鉴权暂时限流，约 60 秒后再重新登录；连续重试会延长等待。</p>}{getHttpStatus(error) === 401 && <p className="text-sm text-muted-foreground">管理密钥无效或已轮换，请重新登录。</p>}{isAdminAuthError(error) ? <Button onClick={onLogout}>重新登录</Button> : <Button onClick={() => refetch()}>重试</Button>}</CardContent></Card> :
         <div className="overflow-hidden rounded-lg border">
           <div className="overflow-x-auto"><table className="w-full whitespace-nowrap text-left text-sm">
             <thead className="bg-muted/50 text-muted-foreground"><tr>{['时间 / 请求', '模型 / 接口', '状态', '耗时 / 首包', 'Token 输入 / 输出', 'Kiro 点数（已上报）', '最后凭据 / 尝试', '操作'].map(title => <th className="px-4 py-3 font-medium" key={title}>{title}</th>)}</tr></thead>

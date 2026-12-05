@@ -26,6 +26,19 @@ export function extractErrorMessage(error: unknown): string {
   return parsed.title
 }
 
+/** Axios / fetch-style HTTP status when present. */
+export function getHttpStatus(error: unknown): number | undefined {
+  if (!error || typeof error !== 'object') return undefined
+  const response = (error as { response?: { status?: unknown } }).response
+  return typeof response?.status === 'number' ? response.status : undefined
+}
+
+/** Admin auth rejected or temporarily rate-limited. */
+export function isAdminAuthError(error: unknown): boolean {
+  const status = getHttpStatus(error)
+  return status === 401 || status === 429
+}
+
 /**
  * 解析错误，返回结构化的错误信息
  */
