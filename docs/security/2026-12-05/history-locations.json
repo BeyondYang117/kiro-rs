@@ -1,0 +1,3229 @@
+[
+  {
+    "blob": "3197c606b2b404d508deb1dc930297b349e6e9a1",
+    "path": "README.md",
+    "kind": "secret_assignment",
+    "lines": [
+      106,
+      119,
+      128,
+      132,
+      284,
+      294,
+      299,
+      373,
+      374,
+      379,
+      388,
+      394,
+      406,
+      450,
+      457,
+      462
+    ]
+  },
+  {
+    "blob": "821e175fb256c461788e78c6840b73a3ca8dd98c",
+    "path": "admin-ui/src/components/credential-card.tsx",
+    "kind": "secret_assignment",
+    "lines": [
+      61
+    ]
+  },
+  {
+    "blob": "9ec3d5949c4ce9655f9a443b2483a038b027d28c",
+    "path": "config.example.json",
+    "kind": "secret_assignment",
+    "lines": [
+      4,
+      8
+    ]
+  },
+  {
+    "blob": "dd668fe574c8da7f9d316533f8095e9bc2ea22af",
+    "path": "credentials.example.apikey.json",
+    "kind": "secret_assignment",
+    "lines": [
+      2
+    ]
+  },
+  {
+    "blob": "09f7cf135b37778be45fdd4d8d46407ac1babdf1",
+    "path": "credentials.example.idc.json",
+    "kind": "secret_assignment",
+    "lines": [
+      2
+    ]
+  },
+  {
+    "blob": "2ec1138a2f2db6e68474b7e0b91544ca62958743",
+    "path": "credentials.example.multiple.json",
+    "kind": "secret_assignment",
+    "lines": [
+      3,
+      11
+    ]
+  },
+  {
+    "blob": "259897f2c7f5bb734a45bbfc754dbaea97a1834c",
+    "path": "credentials.example.social.json",
+    "kind": "secret_assignment",
+    "lines": [
+      2
+    ]
+  },
+  {
+    "blob": "3e783871518230c1ea0a674c58711baad7093511",
+    "path": "src/admin/client_keys/tests.rs",
+    "kind": "secret_assignment",
+    "lines": [
+      437
+    ]
+  },
+  {
+    "blob": "3f485f2a661dda60a953b3f8b210fcee27499061",
+    "path": "src/admin/router.rs",
+    "kind": "url_auth",
+    "lines": [
+      97
+    ]
+  },
+  {
+    "blob": "a5e1b319a5a741fd2dac2f6b5f24378b1bd7fdce",
+    "path": "src/admin/service.rs",
+    "kind": "secret_assignment",
+    "lines": [
+      830
+    ]
+  },
+  {
+    "blob": "8da3251d8310b77e5e85630a16a427c1d0a6dd20",
+    "path": "src/admin/settings.rs",
+    "kind": "secret_assignment",
+    "lines": [
+      332,
+      334
+    ]
+  },
+  {
+    "blob": "8da3251d8310b77e5e85630a16a427c1d0a6dd20",
+    "path": "src/admin/settings.rs",
+    "kind": "url_auth",
+    "lines": [
+      335
+    ]
+  },
+  {
+    "blob": "4d00566eec0d092b39a35ed8b85448720db84179",
+    "path": "src/anthropic/handlers.rs",
+    "kind": "url_auth",
+    "lines": [
+      2153
+    ]
+  },
+  {
+    "blob": "83e308228348b0a22b72932e8e3d3c23c42147f4",
+    "path": "src/http_client.rs",
+    "kind": "secret_assignment",
+    "lines": [
+      452
+    ]
+  },
+  {
+    "blob": "83e308228348b0a22b72932e8e3d3c23c42147f4",
+    "path": "src/http_client.rs",
+    "kind": "url_auth",
+    "lines": [
+      247,
+      258
+    ]
+  },
+  {
+    "blob": "d19c3cf0a784e9597d9b1a5aec23f06c865d57b6",
+    "path": "src/kiro/model/credentials.rs",
+    "kind": "url_auth",
+    "lines": [
+      950
+    ]
+  },
+  {
+    "blob": "17452768f7a330e0603761e6a44a73156b990cd5",
+    "path": "src/model/config.rs",
+    "kind": "secret_assignment",
+    "lines": [
+      710,
+      712,
+      714
+    ]
+  },
+  {
+    "blob": "17452768f7a330e0603761e6a44a73156b990cd5",
+    "path": "src/model/config.rs",
+    "kind": "url_auth",
+    "lines": [
+      713
+    ]
+  },
+  {
+    "blob": "2a0457f2c1e4df7492c7950324ac0c7a519003db",
+    "path": "src/request_log/debug.rs",
+    "kind": "private_key",
+    "lines": [
+      235
+    ]
+  },
+  {
+    "blob": "2a0457f2c1e4df7492c7950324ac0c7a519003db",
+    "path": "src/request_log/debug.rs",
+    "kind": "url_auth",
+    "lines": [
+      252
+    ]
+  },
+  {
+    "blob": "e1b5f19334d1e745eabc7294430ef66ea6552254",
+    "path": "src/request_log/tests.rs",
+    "kind": "secret_assignment",
+    "lines": [
+      837,
+      851,
+      852,
+      853,
+      1083,
+      1117,
+      1118
+    ]
+  },
+  {
+    "blob": "e1b5f19334d1e745eabc7294430ef66ea6552254",
+    "path": "src/request_log/tests.rs",
+    "kind": "url_auth",
+    "lines": [
+      11,
+      814
+    ]
+  },
+  {
+    "blob": "5a9caee2a5f3a8c3d58c1e6a9541454a45bdf8fc",
+    "path": "README.md",
+    "kind": "secret_assignment",
+    "lines": [
+      106,
+      119,
+      128,
+      132,
+      284,
+      294,
+      299,
+      373,
+      374,
+      379,
+      388,
+      394,
+      406,
+      450,
+      457,
+      462
+    ]
+  },
+  {
+    "blob": "8377a7df6ac42486ccd8619471bb529065a075fa",
+    "path": "README.md",
+    "kind": "secret_assignment",
+    "lines": [
+      106,
+      119,
+      128,
+      132,
+      284,
+      294,
+      299,
+      373,
+      374,
+      379,
+      388,
+      394,
+      406,
+      450,
+      457,
+      462
+    ]
+  },
+  {
+    "blob": "7f37b01ab6b187cbfb3a66637a177d708f051e64",
+    "path": "src/request_log/tests.rs",
+    "kind": "secret_assignment",
+    "lines": [
+      837,
+      851,
+      852,
+      853,
+      1083,
+      1117,
+      1118
+    ]
+  },
+  {
+    "blob": "7f37b01ab6b187cbfb3a66637a177d708f051e64",
+    "path": "src/request_log/tests.rs",
+    "kind": "url_auth",
+    "lines": [
+      11,
+      814
+    ]
+  },
+  {
+    "blob": "234df6f45513e1ea18748ccc919284cbc0763558",
+    "path": "README.md",
+    "kind": "secret_assignment",
+    "lines": [
+      106,
+      119,
+      128,
+      132,
+      284,
+      294,
+      299,
+      373,
+      374,
+      379,
+      388,
+      394,
+      406,
+      450,
+      457,
+      462
+    ]
+  },
+  {
+    "blob": "9bda7203d45880e3fd2e6da1acf979865f21e4ea",
+    "path": "src/anthropic/handlers.rs",
+    "kind": "url_auth",
+    "lines": [
+      2155
+    ]
+  },
+  {
+    "blob": "1d537e7400036ae020178706888155f953a4e462",
+    "path": "README.md",
+    "kind": "secret_assignment",
+    "lines": [
+      106,
+      119,
+      128,
+      132,
+      284,
+      294,
+      299,
+      373,
+      374,
+      379,
+      388,
+      394,
+      406,
+      450,
+      457,
+      462
+    ]
+  },
+  {
+    "blob": "3936ae7e989fe4d0003d2f26ad2aee78286f305a",
+    "path": "README.md",
+    "kind": "secret_assignment",
+    "lines": [
+      106,
+      119,
+      128,
+      132,
+      284,
+      294,
+      299,
+      373,
+      374,
+      379,
+      388,
+      394,
+      406,
+      450,
+      457,
+      462
+    ]
+  },
+  {
+    "blob": "0ed20f2463617afb6f7911559a83e68bd786baeb",
+    "path": "src/anthropic/handlers.rs",
+    "kind": "url_auth",
+    "lines": [
+      2149
+    ]
+  },
+  {
+    "blob": "62b414dc702be8f3d5b40a4234c57ffd4f9849d9",
+    "path": "README.md",
+    "kind": "secret_assignment",
+    "lines": [
+      106,
+      119,
+      128,
+      132,
+      284,
+      294,
+      299,
+      373,
+      374,
+      379,
+      388,
+      394,
+      406,
+      450,
+      457,
+      462
+    ]
+  },
+  {
+    "blob": "b87d637a3af90b6c928b9874fe88ccfabcdad160",
+    "path": "README.md",
+    "kind": "secret_assignment",
+    "lines": [
+      106,
+      119,
+      128,
+      132,
+      284,
+      294,
+      299,
+      373,
+      374,
+      379,
+      388,
+      394,
+      406,
+      450,
+      457,
+      462
+    ]
+  },
+  {
+    "blob": "6ba4ececf02095c58aa72cbc069d56671fbef7a2",
+    "path": "README.md",
+    "kind": "secret_assignment",
+    "lines": [
+      106,
+      119,
+      128,
+      132,
+      284,
+      294,
+      299,
+      373,
+      374,
+      379,
+      388,
+      394,
+      406,
+      450,
+      457,
+      462
+    ]
+  },
+  {
+    "blob": "2b6d5dba50fbc7720065e065c4c22e9cad14fcc1",
+    "path": "src/anthropic/handlers.rs",
+    "kind": "url_auth",
+    "lines": [
+      2142
+    ]
+  },
+  {
+    "blob": "8d9dcad4d8d7e9812df56896e596c3b6a5f804ef",
+    "path": "README.md",
+    "kind": "secret_assignment",
+    "lines": [
+      106,
+      119,
+      128,
+      132,
+      284,
+      294,
+      299,
+      373,
+      374,
+      379,
+      388,
+      394,
+      406,
+      450,
+      457,
+      462
+    ]
+  },
+  {
+    "blob": "e8eef62ef6ff556a1a56bd0be331c91ade8d72c9",
+    "path": "src/anthropic/handlers.rs",
+    "kind": "url_auth",
+    "lines": [
+      2128
+    ]
+  },
+  {
+    "blob": "ff41644c9caaa646514ed056e1bbe2d61801a582",
+    "path": "src/request_log/tests.rs",
+    "kind": "secret_assignment",
+    "lines": [
+      836,
+      850,
+      851,
+      852,
+      1082,
+      1116,
+      1117
+    ]
+  },
+  {
+    "blob": "ff41644c9caaa646514ed056e1bbe2d61801a582",
+    "path": "src/request_log/tests.rs",
+    "kind": "url_auth",
+    "lines": [
+      11,
+      813
+    ]
+  },
+  {
+    "blob": "c3e707baca2f828aedcc99c33a19069f61e9c6eb",
+    "path": "README.md",
+    "kind": "secret_assignment",
+    "lines": [
+      106,
+      119,
+      128,
+      132,
+      284,
+      294,
+      299,
+      373,
+      374,
+      379,
+      388,
+      394,
+      406,
+      450,
+      457,
+      462
+    ]
+  },
+  {
+    "blob": "c14b134cbc363094b4f88fb437909922124ed101",
+    "path": "src/anthropic/handlers.rs",
+    "kind": "url_auth",
+    "lines": [
+      2127
+    ]
+  },
+  {
+    "blob": "58605b4c12bdb19ca3a76dc89f20b417dac00ff3",
+    "path": "README.md",
+    "kind": "secret_assignment",
+    "lines": [
+      106,
+      119,
+      128,
+      132,
+      284,
+      294,
+      299,
+      373,
+      374,
+      379,
+      388,
+      394,
+      406,
+      450,
+      457,
+      462
+    ]
+  },
+  {
+    "blob": "adb73c7eb9ca080b77b9d9534eb1114c6b585c5e",
+    "path": "src/anthropic/handlers.rs",
+    "kind": "url_auth",
+    "lines": [
+      2117
+    ]
+  },
+  {
+    "blob": "267bdbf288f2ddae52638c5afcd509b4492ec736",
+    "path": "src/anthropic/handlers.rs",
+    "kind": "url_auth",
+    "lines": [
+      2114
+    ]
+  },
+  {
+    "blob": "15aaf299f3af13171475092d541c73a12772d145",
+    "path": "README.md",
+    "kind": "secret_assignment",
+    "lines": [
+      106,
+      119,
+      128,
+      132,
+      277,
+      287,
+      292,
+      366,
+      367,
+      372,
+      381,
+      387,
+      399,
+      443,
+      450,
+      455
+    ]
+  },
+  {
+    "blob": "35d45682c367a4ce10c1c12e2aa4633198c0be9c",
+    "path": "README.md",
+    "kind": "secret_assignment",
+    "lines": [
+      106,
+      119,
+      128,
+      132,
+      277,
+      287,
+      292,
+      366,
+      367,
+      372,
+      381,
+      387,
+      399,
+      443,
+      450,
+      455
+    ]
+  },
+  {
+    "blob": "72257468682a7e5b28253738078ad4cf41ec8647",
+    "path": "src/anthropic/handlers.rs",
+    "kind": "url_auth",
+    "lines": [
+      2112
+    ]
+  },
+  {
+    "blob": "76193acfd7e2b5a29d05a10b3468465daec79497",
+    "path": "README.md",
+    "kind": "secret_assignment",
+    "lines": [
+      106,
+      119,
+      128,
+      132,
+      277,
+      287,
+      292,
+      366,
+      367,
+      372,
+      381,
+      387,
+      399,
+      443,
+      450,
+      455
+    ]
+  },
+  {
+    "blob": "720bb65ffa91b1fb5c892f36bcff47c903bdb592",
+    "path": "config.example.json",
+    "kind": "secret_assignment",
+    "lines": [
+      4,
+      8
+    ]
+  },
+  {
+    "blob": "fbcd957a89cd692df8cdae62692d012cb5319191",
+    "path": "src/admin/settings.rs",
+    "kind": "secret_assignment",
+    "lines": [
+      331,
+      333
+    ]
+  },
+  {
+    "blob": "fbcd957a89cd692df8cdae62692d012cb5319191",
+    "path": "src/admin/settings.rs",
+    "kind": "url_auth",
+    "lines": [
+      334
+    ]
+  },
+  {
+    "blob": "a7e04defae10fe55ab42be39fc6fef275b4dea89",
+    "path": "src/model/config.rs",
+    "kind": "secret_assignment",
+    "lines": [
+      705,
+      707,
+      709
+    ]
+  },
+  {
+    "blob": "a7e04defae10fe55ab42be39fc6fef275b4dea89",
+    "path": "src/model/config.rs",
+    "kind": "url_auth",
+    "lines": [
+      708
+    ]
+  },
+  {
+    "blob": "4fc19d9598e23de43bf553df2d6614e890e2535d",
+    "path": "src/request_log/tests.rs",
+    "kind": "secret_assignment",
+    "lines": [
+      835,
+      849,
+      850,
+      851
+    ]
+  },
+  {
+    "blob": "4fc19d9598e23de43bf553df2d6614e890e2535d",
+    "path": "src/request_log/tests.rs",
+    "kind": "url_auth",
+    "lines": [
+      11,
+      812
+    ]
+  },
+  {
+    "blob": "cef413fd1237471e0a5815f7636562b5a9536c9a",
+    "path": "README.md",
+    "kind": "secret_assignment",
+    "lines": [
+      106,
+      119,
+      128,
+      132,
+      277,
+      287,
+      292,
+      366,
+      367,
+      372,
+      381,
+      387,
+      399,
+      443,
+      450,
+      455
+    ]
+  },
+  {
+    "blob": "b4f0cead743c3542f13079b60496e3194c54cd0a",
+    "path": "src/anthropic/handlers.rs",
+    "kind": "url_auth",
+    "lines": [
+      2073
+    ]
+  },
+  {
+    "blob": "c65ff08f87adb7e5737a96758076d7bbe2a376c6",
+    "path": "README.md",
+    "kind": "secret_assignment",
+    "lines": [
+      106,
+      119,
+      128,
+      132,
+      277,
+      287,
+      292,
+      366,
+      367,
+      372,
+      381,
+      387,
+      399,
+      443,
+      450,
+      455
+    ]
+  },
+  {
+    "blob": "dffc236c11d8664efe78ac15302731d93e5a7321",
+    "path": "README.md",
+    "kind": "secret_assignment",
+    "lines": [
+      106,
+      119,
+      128,
+      132,
+      277,
+      287,
+      292,
+      366,
+      367,
+      372,
+      381,
+      387,
+      399,
+      443,
+      450,
+      455
+    ]
+  },
+  {
+    "blob": "956f7867684660631b8df9d5918f93785bf98dfa",
+    "path": "src/anthropic/handlers.rs",
+    "kind": "url_auth",
+    "lines": [
+      2071
+    ]
+  },
+  {
+    "blob": "e29294cf9ae0f697895b92a0c7fa89c65e981a6f",
+    "path": "README.md",
+    "kind": "secret_assignment",
+    "lines": [
+      106,
+      119,
+      128,
+      132,
+      277,
+      287,
+      292,
+      366,
+      367,
+      372,
+      381,
+      387,
+      399,
+      443,
+      450,
+      455
+    ]
+  },
+  {
+    "blob": "6c0fb0046dd9c6f7b4b68f3dff7111abdb0730ce",
+    "path": "src/admin/router.rs",
+    "kind": "url_auth",
+    "lines": [
+      92
+    ]
+  },
+  {
+    "blob": "308ca6b7781022bdff70b51436c23b6251335ab3",
+    "path": "src/admin/service.rs",
+    "kind": "secret_assignment",
+    "lines": [
+      677
+    ]
+  },
+  {
+    "blob": "9462443a97b820e4ebf4f6b65eba82edbc326c3c",
+    "path": "README.md",
+    "kind": "secret_assignment",
+    "lines": [
+      106,
+      119,
+      128,
+      132,
+      277,
+      287,
+      292,
+      366,
+      367,
+      372,
+      381,
+      387,
+      399,
+      443,
+      450,
+      455
+    ]
+  },
+  {
+    "blob": "4ebbbdbe81c5eafcc959812fda33024d513fe441",
+    "path": "README.md",
+    "kind": "secret_assignment",
+    "lines": [
+      106,
+      119,
+      128,
+      132,
+      277,
+      287,
+      292,
+      366,
+      367,
+      372,
+      381,
+      387,
+      399,
+      443,
+      450,
+      455
+    ]
+  },
+  {
+    "blob": "53bd3a3eac568aa7472ac24d6dc550334c37905a",
+    "path": "src/anthropic/handlers.rs",
+    "kind": "url_auth",
+    "lines": [
+      2012
+    ]
+  },
+  {
+    "blob": "e6dc876d3479d726181971a4fdc70339e7fb549a",
+    "path": "README.md",
+    "kind": "secret_assignment",
+    "lines": [
+      106,
+      119,
+      128,
+      132,
+      277,
+      287,
+      292,
+      366,
+      367,
+      372,
+      381,
+      387,
+      399,
+      443,
+      450,
+      455
+    ]
+  },
+  {
+    "blob": "3772c90826297a2c6dca7d4191565e89a9b45abb",
+    "path": "src/anthropic/handlers.rs",
+    "kind": "url_auth",
+    "lines": [
+      1838
+    ]
+  },
+  {
+    "blob": "8922573bcfe58f4f6004e85b5c6b465d1830a303",
+    "path": "src/kiro/model/credentials.rs",
+    "kind": "url_auth",
+    "lines": [
+      950
+    ]
+  },
+  {
+    "blob": "32e7bb894d80e320025cdf689dbe4c0865f143ef",
+    "path": "README.md",
+    "kind": "secret_assignment",
+    "lines": [
+      104,
+      117,
+      126,
+      130,
+      274,
+      284,
+      289,
+      363,
+      364,
+      369,
+      378,
+      384,
+      396,
+      440,
+      447,
+      452
+    ]
+  },
+  {
+    "blob": "cb545c68699eaf1e2616ad509aee782ab755c5e1",
+    "path": "config.example.json",
+    "kind": "secret_assignment",
+    "lines": [
+      4,
+      8
+    ]
+  },
+  {
+    "blob": "bf4b257d4849093b913cf7aed54a79f4abe45740",
+    "path": "src/admin/client_keys/tests.rs",
+    "kind": "secret_assignment",
+    "lines": [
+      437
+    ]
+  },
+  {
+    "blob": "5366d070059d4e32cae3df9c15b45bc5e735d478",
+    "path": "src/admin/settings.rs",
+    "kind": "secret_assignment",
+    "lines": [
+      326,
+      328
+    ]
+  },
+  {
+    "blob": "5366d070059d4e32cae3df9c15b45bc5e735d478",
+    "path": "src/admin/settings.rs",
+    "kind": "url_auth",
+    "lines": [
+      329
+    ]
+  },
+  {
+    "blob": "bdc8105c5b9d72c3ea82d6eb7704660c0d5d0046",
+    "path": "src/model/config.rs",
+    "kind": "secret_assignment",
+    "lines": [
+      697,
+      699,
+      701
+    ]
+  },
+  {
+    "blob": "bdc8105c5b9d72c3ea82d6eb7704660c0d5d0046",
+    "path": "src/model/config.rs",
+    "kind": "url_auth",
+    "lines": [
+      700
+    ]
+  },
+  {
+    "blob": "0b7329c344c0ac8f85e2d86aef1a7e7590a69580",
+    "path": "README.md",
+    "kind": "secret_assignment",
+    "lines": [
+      104,
+      117,
+      126,
+      130,
+      274,
+      284,
+      289,
+      363,
+      364,
+      369,
+      378,
+      384,
+      396,
+      440,
+      447,
+      452
+    ]
+  },
+  {
+    "blob": "e2b0412a70f500112370500ac2b1b5ff7d524573",
+    "path": "README.md",
+    "kind": "secret_assignment",
+    "lines": [
+      104,
+      117,
+      126,
+      130,
+      274,
+      284,
+      289,
+      363,
+      364,
+      369,
+      378,
+      384,
+      396,
+      440,
+      447,
+      452
+    ]
+  },
+  {
+    "blob": "be17789a6905fbd40bef940c2ea9a920fb333dbe",
+    "path": "src/anthropic/handlers.rs",
+    "kind": "url_auth",
+    "lines": [
+      1780
+    ]
+  },
+  {
+    "blob": "eeedbc7961ef04234d2a59f5a61b07f370f69f35",
+    "path": "README.md",
+    "kind": "secret_assignment",
+    "lines": [
+      104,
+      117,
+      126,
+      130,
+      274,
+      284,
+      289,
+      363,
+      364,
+      369,
+      378,
+      384,
+      396,
+      440,
+      447,
+      452
+    ]
+  },
+  {
+    "blob": "bc719bdb0ea5869fb632949085dc3ee700df987f",
+    "path": "src/model/config.rs",
+    "kind": "secret_assignment",
+    "lines": [
+      696,
+      698,
+      700
+    ]
+  },
+  {
+    "blob": "bc719bdb0ea5869fb632949085dc3ee700df987f",
+    "path": "src/model/config.rs",
+    "kind": "url_auth",
+    "lines": [
+      699
+    ]
+  },
+  {
+    "blob": "a58d84c3f6a8e9d395da1002c03adb83135eda91",
+    "path": "README.md",
+    "kind": "secret_assignment",
+    "lines": [
+      104,
+      117,
+      126,
+      130,
+      274,
+      284,
+      289,
+      363,
+      364,
+      369,
+      378,
+      384,
+      396,
+      440,
+      447,
+      452
+    ]
+  },
+  {
+    "blob": "d14442fa7cae7f07bc05dc211aacd7878b783299",
+    "path": "src/anthropic/handlers.rs",
+    "kind": "url_auth",
+    "lines": [
+      1743
+    ]
+  },
+  {
+    "blob": "f7e1ccfd3564389eb190d9db2e594c5fdf26ee74",
+    "path": "README.md",
+    "kind": "secret_assignment",
+    "lines": [
+      104,
+      117,
+      126,
+      130,
+      274,
+      284,
+      289,
+      363,
+      364,
+      369,
+      378,
+      384,
+      396,
+      440,
+      447,
+      452
+    ]
+  },
+  {
+    "blob": "e2f96fe3ea72c4727797954cc7ff808daa552dac",
+    "path": "README.md",
+    "kind": "secret_assignment",
+    "lines": [
+      104,
+      117,
+      126,
+      130,
+      274,
+      284,
+      289,
+      363,
+      364,
+      369,
+      378,
+      384,
+      396,
+      440,
+      447,
+      452
+    ]
+  },
+  {
+    "blob": "b1982f587a74d1e76df790ea13c53b617cfadf49",
+    "path": "admin-ui/src/components/credential-card.tsx",
+    "kind": "secret_assignment",
+    "lines": [
+      59
+    ]
+  },
+  {
+    "blob": "2aaafa24afd6bcaa6231d254542aa48ee2720aa2",
+    "path": "src/admin/router.rs",
+    "kind": "url_auth",
+    "lines": [
+      90
+    ]
+  },
+  {
+    "blob": "a57db986defe40b8ed9705f60cbbf5a11af2a47f",
+    "path": "README.md",
+    "kind": "secret_assignment",
+    "lines": [
+      104,
+      117,
+      126,
+      130,
+      274,
+      284,
+      289,
+      363,
+      364,
+      369,
+      378,
+      384,
+      396,
+      440,
+      447,
+      452
+    ]
+  },
+  {
+    "blob": "bf99155fd38331af4d58fd933441637d8f3b4032",
+    "path": "src/admin/router.rs",
+    "kind": "url_auth",
+    "lines": [
+      88
+    ]
+  },
+  {
+    "blob": "9c16a0a6b5acb9d0a4ce2e64076fc6b7911595a2",
+    "path": "src/admin/settings.rs",
+    "kind": "secret_assignment",
+    "lines": [
+      321,
+      323
+    ]
+  },
+  {
+    "blob": "9c16a0a6b5acb9d0a4ce2e64076fc6b7911595a2",
+    "path": "src/admin/settings.rs",
+    "kind": "url_auth",
+    "lines": [
+      324
+    ]
+  },
+  {
+    "blob": "580f086bd21a6929cd86137cf4072407b9ef37e2",
+    "path": "src/model/config.rs",
+    "kind": "secret_assignment",
+    "lines": [
+      696,
+      698,
+      700
+    ]
+  },
+  {
+    "blob": "580f086bd21a6929cd86137cf4072407b9ef37e2",
+    "path": "src/model/config.rs",
+    "kind": "url_auth",
+    "lines": [
+      699
+    ]
+  },
+  {
+    "blob": "f40c59b29ccc5484350f470e6f9aaac70eb72e4b",
+    "path": "README.md",
+    "kind": "secret_assignment",
+    "lines": [
+      104,
+      117,
+      126,
+      130,
+      274,
+      284,
+      289,
+      363,
+      364,
+      369,
+      378,
+      384,
+      396,
+      440,
+      447,
+      452
+    ]
+  },
+  {
+    "blob": "b6dfb90dad4971a3617ed950108b3bffe8cc3684",
+    "path": "src/anthropic/handlers.rs",
+    "kind": "url_auth",
+    "lines": [
+      1691
+    ]
+  },
+  {
+    "blob": "3efa4e261bb54a430b9ec3ceb54f32764b52a9f5",
+    "path": "src/model/config.rs",
+    "kind": "secret_assignment",
+    "lines": [
+      696,
+      698,
+      700
+    ]
+  },
+  {
+    "blob": "3efa4e261bb54a430b9ec3ceb54f32764b52a9f5",
+    "path": "src/model/config.rs",
+    "kind": "url_auth",
+    "lines": [
+      699
+    ]
+  },
+  {
+    "blob": "7b7641689e9a3d84d442493fb3530aeaf35d6c92",
+    "path": "README.md",
+    "kind": "secret_assignment",
+    "lines": [
+      104,
+      117,
+      126,
+      130,
+      274,
+      284,
+      289,
+      363,
+      364,
+      369,
+      378,
+      384,
+      396,
+      440,
+      447,
+      452
+    ]
+  },
+  {
+    "blob": "c46686d68ea7fdcf4a7f8600cb544c142e1fc3b9",
+    "path": "src/admin/router.rs",
+    "kind": "url_auth",
+    "lines": [
+      80
+    ]
+  },
+  {
+    "blob": "3b38ae7b61a775389a6bcb96e40d610738215ade",
+    "path": "src/admin/settings.rs",
+    "kind": "secret_assignment",
+    "lines": [
+      321,
+      323
+    ]
+  },
+  {
+    "blob": "3b38ae7b61a775389a6bcb96e40d610738215ade",
+    "path": "src/admin/settings.rs",
+    "kind": "url_auth",
+    "lines": [
+      324
+    ]
+  },
+  {
+    "blob": "2ade074241aa416b06062a94bc71b271eed261b1",
+    "path": "README.md",
+    "kind": "secret_assignment",
+    "lines": [
+      104,
+      117,
+      126,
+      130,
+      273,
+      283,
+      288,
+      362,
+      363,
+      368,
+      377,
+      383,
+      395,
+      439,
+      446,
+      451
+    ]
+  },
+  {
+    "blob": "53a822caeaf1164a7c9af6d2a3a6525e4e75dcdd",
+    "path": "config.example.json",
+    "kind": "secret_assignment",
+    "lines": [
+      4,
+      7
+    ]
+  },
+  {
+    "blob": "01e0d82da6a098b5218fe771a327e76d4220bdc3",
+    "path": "src/admin/settings.rs",
+    "kind": "secret_assignment",
+    "lines": [
+      321,
+      322
+    ]
+  },
+  {
+    "blob": "01e0d82da6a098b5218fe771a327e76d4220bdc3",
+    "path": "src/admin/settings.rs",
+    "kind": "url_auth",
+    "lines": [
+      323
+    ]
+  },
+  {
+    "blob": "62ccea69207195f0694bd61e456bbec6a213a8c6",
+    "path": "src/model/config.rs",
+    "kind": "secret_assignment",
+    "lines": [
+      665,
+      666,
+      668
+    ]
+  },
+  {
+    "blob": "62ccea69207195f0694bd61e456bbec6a213a8c6",
+    "path": "src/model/config.rs",
+    "kind": "url_auth",
+    "lines": [
+      667
+    ]
+  },
+  {
+    "blob": "1dcab2974b58ada4a32e7b3d6d6f9d84deceeb6e",
+    "path": "src/request_log/tests.rs",
+    "kind": "secret_assignment",
+    "lines": [
+      835,
+      849,
+      850,
+      851
+    ]
+  },
+  {
+    "blob": "1dcab2974b58ada4a32e7b3d6d6f9d84deceeb6e",
+    "path": "src/request_log/tests.rs",
+    "kind": "url_auth",
+    "lines": [
+      11,
+      812
+    ]
+  },
+  {
+    "blob": "ea0b251c5c8cad273c1a339daca60dcf1d10c5ac",
+    "path": "README.md",
+    "kind": "secret_assignment",
+    "lines": [
+      104,
+      117,
+      126,
+      130,
+      273,
+      283,
+      288,
+      362,
+      363,
+      368,
+      377,
+      383,
+      395,
+      439,
+      446,
+      451
+    ]
+  },
+  {
+    "blob": "4a20c4c69b2bf91e6644a23ae7019b16b37c2066",
+    "path": "src/request_log/tests.rs",
+    "kind": "secret_assignment",
+    "lines": [
+      722,
+      736,
+      737,
+      738
+    ]
+  },
+  {
+    "blob": "4a20c4c69b2bf91e6644a23ae7019b16b37c2066",
+    "path": "src/request_log/tests.rs",
+    "kind": "url_auth",
+    "lines": [
+      11,
+      699
+    ]
+  },
+  {
+    "blob": "48c17f9a4c1b697669d8a24a0b96e2ef0c0a5cf1",
+    "path": "README.md",
+    "kind": "secret_assignment",
+    "lines": [
+      104,
+      117,
+      126,
+      130,
+      272,
+      282,
+      287,
+      361,
+      362,
+      367,
+      376,
+      382,
+      394,
+      438,
+      445,
+      450
+    ]
+  },
+  {
+    "blob": "1c097dac3e0a4663a2dcb7efd901e18862b80dfc",
+    "path": "config.example.json",
+    "kind": "secret_assignment",
+    "lines": [
+      4,
+      7
+    ]
+  },
+  {
+    "blob": "4ed092fa6a51f050de82417b1034c6879aa9b816",
+    "path": "src/admin/settings.rs",
+    "kind": "secret_assignment",
+    "lines": [
+      320,
+      321
+    ]
+  },
+  {
+    "blob": "4ed092fa6a51f050de82417b1034c6879aa9b816",
+    "path": "src/admin/settings.rs",
+    "kind": "url_auth",
+    "lines": [
+      322
+    ]
+  },
+  {
+    "blob": "4469378d04aaae37525e5d61ef73cf525cf1341a",
+    "path": "src/anthropic/handlers.rs",
+    "kind": "url_auth",
+    "lines": [
+      1689
+    ]
+  },
+  {
+    "blob": "68dc0a2bc7b0b1668f5eed6bcfe5ad5942baca8c",
+    "path": "src/model/config.rs",
+    "kind": "secret_assignment",
+    "lines": [
+      655,
+      656,
+      658
+    ]
+  },
+  {
+    "blob": "68dc0a2bc7b0b1668f5eed6bcfe5ad5942baca8c",
+    "path": "src/model/config.rs",
+    "kind": "url_auth",
+    "lines": [
+      657
+    ]
+  },
+  {
+    "blob": "cd5affb28a7135ab86514d065ecdf4116d9965bf",
+    "path": "src/request_log/tests.rs",
+    "kind": "secret_assignment",
+    "lines": [
+      721,
+      735,
+      736,
+      737
+    ]
+  },
+  {
+    "blob": "cd5affb28a7135ab86514d065ecdf4116d9965bf",
+    "path": "src/request_log/tests.rs",
+    "kind": "url_auth",
+    "lines": [
+      11,
+      698
+    ]
+  },
+  {
+    "blob": "31005c8b960b6f51c80c223eed9535a04137396a",
+    "path": "README.md",
+    "kind": "secret_assignment",
+    "lines": [
+      104,
+      117,
+      126,
+      130,
+      272,
+      282,
+      287,
+      361,
+      362,
+      367,
+      376,
+      382,
+      394,
+      438,
+      445,
+      450
+    ]
+  },
+  {
+    "blob": "dd6d080385cea839c03d71ba006a394ed5dc36d9",
+    "path": "src/http_client.rs",
+    "kind": "secret_assignment",
+    "lines": [
+      433
+    ]
+  },
+  {
+    "blob": "dd6d080385cea839c03d71ba006a394ed5dc36d9",
+    "path": "src/http_client.rs",
+    "kind": "url_auth",
+    "lines": [
+      228,
+      239
+    ]
+  },
+  {
+    "blob": "f922673b1fef6a772b9dc663834bd8344173d50e",
+    "path": "src/request_log/tests.rs",
+    "kind": "secret_assignment",
+    "lines": [
+      683,
+      697,
+      698,
+      699
+    ]
+  },
+  {
+    "blob": "f922673b1fef6a772b9dc663834bd8344173d50e",
+    "path": "src/request_log/tests.rs",
+    "kind": "url_auth",
+    "lines": [
+      11,
+      660
+    ]
+  },
+  {
+    "blob": "05589b416d7f79aaab419d3f0b91c40b6d274364",
+    "path": "README.md",
+    "kind": "secret_assignment",
+    "lines": [
+      104,
+      117,
+      126,
+      130,
+      272,
+      282,
+      287,
+      361,
+      362,
+      367,
+      376,
+      382,
+      394,
+      438,
+      445,
+      450
+    ]
+  },
+  {
+    "blob": "10232141163959543f8a4e5d9a002ad20c3429e4",
+    "path": "src/anthropic/handlers.rs",
+    "kind": "url_auth",
+    "lines": [
+      1674
+    ]
+  },
+  {
+    "blob": "244112d1dcd6e34ceb36ed8cf77277161503ea6d",
+    "path": "README.md",
+    "kind": "secret_assignment",
+    "lines": [
+      104,
+      117,
+      126,
+      130,
+      272,
+      282,
+      287,
+      361,
+      362,
+      367,
+      376,
+      382,
+      394,
+      438,
+      445,
+      450
+    ]
+  },
+  {
+    "blob": "b1b2206d949400c95e7a9481599a13021a651722",
+    "path": "config.example.json",
+    "kind": "secret_assignment",
+    "lines": [
+      4,
+      7
+    ]
+  },
+  {
+    "blob": "c255c32e4cfc0723e1ce3b7218c3318ac7d2e520",
+    "path": "src/admin/router.rs",
+    "kind": "url_auth",
+    "lines": [
+      74
+    ]
+  },
+  {
+    "blob": "c5d73273c22d0ece477a9cb137a69149e476ccc9",
+    "path": "src/model/config.rs",
+    "kind": "secret_assignment",
+    "lines": [
+      655,
+      656,
+      658
+    ]
+  },
+  {
+    "blob": "c5d73273c22d0ece477a9cb137a69149e476ccc9",
+    "path": "src/model/config.rs",
+    "kind": "url_auth",
+    "lines": [
+      657
+    ]
+  },
+  {
+    "blob": "ed23f1f9d3a768373299dc5ef3d093e078a5aeaf",
+    "path": "README.md",
+    "kind": "secret_assignment",
+    "lines": [
+      104,
+      117,
+      126,
+      130,
+      269,
+      279,
+      284,
+      343,
+      344,
+      349,
+      358,
+      364,
+      376,
+      420,
+      427,
+      432
+    ]
+  },
+  {
+    "blob": "edfcc4478f3ce73bcc8ce295834c4932344adf71",
+    "path": "admin-ui/src/components/credential-card.tsx",
+    "kind": "secret_assignment",
+    "lines": [
+      58
+    ]
+  },
+  {
+    "blob": "114a30765afd9b9ecf0842d20618f39fba5a3ff6",
+    "path": "config.example.json",
+    "kind": "secret_assignment",
+    "lines": [
+      4,
+      7
+    ]
+  },
+  {
+    "blob": "2240de4de51dc4c9232cf2badb15909619d4d4b2",
+    "path": "src/anthropic/handlers.rs",
+    "kind": "url_auth",
+    "lines": [
+      1666
+    ]
+  },
+  {
+    "blob": "9bc4f1e62dc36468c0f303a6a72f8a85a250d29c",
+    "path": "src/http_client.rs",
+    "kind": "secret_assignment",
+    "lines": [
+      412
+    ]
+  },
+  {
+    "blob": "9bc4f1e62dc36468c0f303a6a72f8a85a250d29c",
+    "path": "src/http_client.rs",
+    "kind": "url_auth",
+    "lines": [
+      207,
+      218
+    ]
+  },
+  {
+    "blob": "4033969f73acc972c09809647b95cc71b7b98c8c",
+    "path": "src/kiro/model/credentials.rs",
+    "kind": "url_auth",
+    "lines": [
+      942
+    ]
+  },
+  {
+    "blob": "29c680a4bac0e53ab837f49ada8b351112941d44",
+    "path": "src/model/config.rs",
+    "kind": "secret_assignment",
+    "lines": [
+      624,
+      625,
+      627
+    ]
+  },
+  {
+    "blob": "29c680a4bac0e53ab837f49ada8b351112941d44",
+    "path": "src/model/config.rs",
+    "kind": "url_auth",
+    "lines": [
+      626
+    ]
+  },
+  {
+    "blob": "6e5fa9eeb5c5e2de9851b7d86dc1e64664c75465",
+    "path": "README.md",
+    "kind": "secret_assignment",
+    "lines": [
+      104,
+      117,
+      126,
+      130,
+      269,
+      279,
+      284,
+      343,
+      344,
+      349,
+      358,
+      364,
+      376,
+      420,
+      427,
+      432
+    ]
+  },
+  {
+    "blob": "c735e75c1b592033416cb93c112527871b6b8c35",
+    "path": "src/anthropic/handlers.rs",
+    "kind": "url_auth",
+    "lines": [
+      1620
+    ]
+  },
+  {
+    "blob": "6feeb76c219dc96d59248c8ea2a43011d6c18e11",
+    "path": "README.md",
+    "kind": "secret_assignment",
+    "lines": [
+      104,
+      117,
+      126,
+      130,
+      269,
+      279,
+      284,
+      343,
+      344,
+      349,
+      358,
+      364,
+      376,
+      418,
+      425,
+      430
+    ]
+  },
+  {
+    "blob": "aaaccdd78ba3fb294d2a2449bfcc99cbeb64fd76",
+    "path": "src/http_client.rs",
+    "kind": "secret_assignment",
+    "lines": [
+      236
+    ]
+  },
+  {
+    "blob": "aaaccdd78ba3fb294d2a2449bfcc99cbeb64fd76",
+    "path": "src/http_client.rs",
+    "kind": "url_auth",
+    "lines": [
+      183
+    ]
+  },
+  {
+    "blob": "651615eec2f65c6e36aa16f1d039c20371a43e28",
+    "path": "src/request_log/tests.rs",
+    "kind": "secret_assignment",
+    "lines": [
+      666,
+      680,
+      681,
+      682
+    ]
+  },
+  {
+    "blob": "651615eec2f65c6e36aa16f1d039c20371a43e28",
+    "path": "src/request_log/tests.rs",
+    "kind": "url_auth",
+    "lines": [
+      643
+    ]
+  },
+  {
+    "blob": "c22085aa871dc020dcdf1749831e6f5688e1c411",
+    "path": "README.md",
+    "kind": "secret_assignment",
+    "lines": [
+      104,
+      117,
+      126,
+      130,
+      269,
+      279,
+      284,
+      343,
+      344,
+      349,
+      358,
+      364,
+      376,
+      418,
+      425,
+      430
+    ]
+  },
+  {
+    "blob": "1f850e6a37e6429f805264b133a318529b80ba55",
+    "path": "src/request_log/tests.rs",
+    "kind": "secret_assignment",
+    "lines": [
+      548,
+      562,
+      563,
+      564
+    ]
+  },
+  {
+    "blob": "1f850e6a37e6429f805264b133a318529b80ba55",
+    "path": "src/request_log/tests.rs",
+    "kind": "url_auth",
+    "lines": [
+      525
+    ]
+  },
+  {
+    "blob": "3d59a7b9d532ac642492e735c6438d2f3f392b21",
+    "path": "README.md",
+    "kind": "secret_assignment",
+    "lines": [
+      104,
+      117,
+      126,
+      130,
+      265,
+      275,
+      280,
+      339,
+      340,
+      345,
+      354,
+      360,
+      372,
+      414,
+      421,
+      426
+    ]
+  },
+  {
+    "blob": "2644fc2c52defa895d9ed3a7512ec24ee516d48a",
+    "path": "src/anthropic/handlers.rs",
+    "kind": "url_auth",
+    "lines": [
+      1580
+    ]
+  },
+  {
+    "blob": "0d85d0ef54b2f810ca054c0cc9c73f1290177ec9",
+    "path": "src/http_client.rs",
+    "kind": "url_auth",
+    "lines": [
+      180
+    ]
+  },
+  {
+    "blob": "c31c28f7e7f02f6038d9868d64d91c12f44d9c2f",
+    "path": "src/kiro/model/credentials.rs",
+    "kind": "url_auth",
+    "lines": [
+      929
+    ]
+  },
+  {
+    "blob": "d9c1e3ba1362756f1724253eb0404f45352cb181",
+    "path": "src/model/config.rs",
+    "kind": "secret_assignment",
+    "lines": [
+      577,
+      578,
+      580
+    ]
+  },
+  {
+    "blob": "d9c1e3ba1362756f1724253eb0404f45352cb181",
+    "path": "src/model/config.rs",
+    "kind": "url_auth",
+    "lines": [
+      579
+    ]
+  },
+  {
+    "blob": "aabcbe590c6ee100e91b71a67faaf3eac9a180aa",
+    "path": "README.md",
+    "kind": "secret_assignment",
+    "lines": [
+      104,
+      117,
+      126,
+      130,
+      265,
+      275,
+      280,
+      339,
+      340,
+      345,
+      354,
+      360,
+      372,
+      414,
+      421,
+      426
+    ]
+  },
+  {
+    "blob": "b361ea2827878443ed4831a599b9b52c916bd2c8",
+    "path": "src/request_log/tests.rs",
+    "kind": "url_auth",
+    "lines": [
+      499
+    ]
+  },
+  {
+    "blob": "bd4907d88f5ee0e808fc47c32961d795a78bc418",
+    "path": "README.md",
+    "kind": "secret_assignment",
+    "lines": [
+      104,
+      117,
+      126,
+      130,
+      265,
+      275,
+      280,
+      337,
+      338,
+      343,
+      352,
+      358,
+      370,
+      412,
+      419,
+      424
+    ]
+  },
+  {
+    "blob": "9985fa359957829464089328920653da57bc70df",
+    "path": "src/http_client.rs",
+    "kind": "url_auth",
+    "lines": [
+      178
+    ]
+  },
+  {
+    "blob": "5924627f1f8647bba8844dbda7551a26e4d6afce",
+    "path": "README.md",
+    "kind": "secret_assignment",
+    "lines": [
+      103,
+      116,
+      125,
+      129,
+      262,
+      272,
+      277,
+      334,
+      335,
+      340,
+      349,
+      355,
+      367,
+      409,
+      416,
+      421
+    ]
+  },
+  {
+    "blob": "79951b006586c227ad33218437743ae61f0feae2",
+    "path": "src/http_client.rs",
+    "kind": "url_auth",
+    "lines": [
+      138
+    ]
+  },
+  {
+    "blob": "9ce1424e9b5e31c41872281e4ed6336a08d442b5",
+    "path": "README.md",
+    "kind": "secret_assignment",
+    "lines": [
+      103,
+      116,
+      125,
+      129,
+      256,
+      266,
+      271,
+      320,
+      321,
+      326,
+      335,
+      341,
+      353,
+      395,
+      402,
+      407
+    ]
+  },
+  {
+    "blob": "656b2edb0592bb8b19828dfa951bfec37ca7f6c1",
+    "path": "config.example.json",
+    "kind": "secret_assignment",
+    "lines": [
+      4,
+      7
+    ]
+  },
+  {
+    "blob": "772d326356bdfae72c07f4b2310fe032f0e24937",
+    "path": "src/http_client.rs",
+    "kind": "url_auth",
+    "lines": [
+      137
+    ]
+  },
+  {
+    "blob": "520196fdf22470ee51b58086ab8a997a25637215",
+    "path": "src/model/config.rs",
+    "kind": "secret_assignment",
+    "lines": [
+      517,
+      518,
+      520
+    ]
+  },
+  {
+    "blob": "520196fdf22470ee51b58086ab8a997a25637215",
+    "path": "src/model/config.rs",
+    "kind": "url_auth",
+    "lines": [
+      519
+    ]
+  },
+  {
+    "blob": "7e10a54dad3dd327bb4593ad2bda1bbe5abe5ba6",
+    "path": "README.md",
+    "kind": "secret_assignment",
+    "lines": [
+      103,
+      116,
+      125,
+      129,
+      256,
+      266,
+      271,
+      320,
+      321,
+      326,
+      335,
+      341,
+      353,
+      395,
+      402,
+      407
+    ]
+  },
+  {
+    "blob": "9097d12102c7aaadca778d8172bf6d8840f5d799",
+    "path": "README.md",
+    "kind": "secret_assignment",
+    "lines": [
+      103,
+      116,
+      125,
+      129,
+      256,
+      266,
+      271,
+      320,
+      321,
+      326,
+      335,
+      341,
+      353,
+      395,
+      402,
+      407
+    ]
+  },
+  {
+    "blob": "779f58e3a98c85f23e925f0cacf6ad3cd0d5fe70",
+    "path": "README.md",
+    "kind": "secret_assignment",
+    "lines": [
+      103,
+      116,
+      125,
+      129,
+      256,
+      266,
+      271,
+      319,
+      320,
+      325,
+      334,
+      340,
+      352,
+      394,
+      401,
+      406
+    ]
+  },
+  {
+    "blob": "6fb72e628e72f5e07c7d8b322d58a422181b3652",
+    "path": "config.example.json",
+    "kind": "secret_assignment",
+    "lines": [
+      4,
+      7
+    ]
+  },
+  {
+    "blob": "44de87d3d40168e7286ca34e05a229a13a86c642",
+    "path": "src/model/config.rs",
+    "kind": "secret_assignment",
+    "lines": [
+      514,
+      515,
+      517
+    ]
+  },
+  {
+    "blob": "44de87d3d40168e7286ca34e05a229a13a86c642",
+    "path": "src/model/config.rs",
+    "kind": "url_auth",
+    "lines": [
+      516
+    ]
+  },
+  {
+    "blob": "e2fd394f921fceec899e5153eb7dcadace9ecccc",
+    "path": "README.md",
+    "kind": "secret_assignment",
+    "lines": [
+      102,
+      115,
+      124,
+      128,
+      248,
+      258,
+      263,
+      311,
+      312,
+      317,
+      326,
+      332,
+      344,
+      386,
+      393,
+      398
+    ]
+  },
+  {
+    "blob": "4666a9e5b9bd901f3feba3b44f47e77e330a736e",
+    "path": "src/model/config.rs",
+    "kind": "secret_assignment",
+    "lines": [
+      451,
+      452,
+      454
+    ]
+  },
+  {
+    "blob": "4666a9e5b9bd901f3feba3b44f47e77e330a736e",
+    "path": "src/model/config.rs",
+    "kind": "url_auth",
+    "lines": [
+      453
+    ]
+  },
+  {
+    "blob": "b5371b7844b19bf917eed91a116c09481a8a853f",
+    "path": "README.md",
+    "kind": "secret_assignment",
+    "lines": [
+      102,
+      115,
+      124,
+      128,
+      248,
+      258,
+      263,
+      311,
+      312,
+      317,
+      326,
+      332,
+      344,
+      386,
+      393,
+      398
+    ]
+  },
+  {
+    "blob": "b4eea6af3a7895e2a4f11b9564fa6b57c624848c",
+    "path": "admin-ui/src/components/credential-card.tsx",
+    "kind": "secret_assignment",
+    "lines": [
+      57
+    ]
+  },
+  {
+    "blob": "e2e03e09abaa7fbf9d941fe347ef370ae27e6262",
+    "path": "README.md",
+    "kind": "secret_assignment",
+    "lines": [
+      102,
+      115,
+      124,
+      128,
+      248,
+      258,
+      263,
+      311,
+      312,
+      317,
+      326,
+      332,
+      344,
+      386,
+      393,
+      398
+    ]
+  },
+  {
+    "blob": "73ebb69b11b8a8447248908a49ecc47a430f1374",
+    "path": "README.md",
+    "kind": "secret_assignment",
+    "lines": [
+      102,
+      115,
+      124,
+      128,
+      248,
+      258,
+      263,
+      311,
+      312,
+      317,
+      326,
+      332,
+      344,
+      386,
+      393,
+      398
+    ]
+  },
+  {
+    "blob": "bd0ce48f756525778df94d9a4b024bf9f77990ef",
+    "path": "README.md",
+    "kind": "secret_assignment",
+    "lines": [
+      102,
+      115,
+      124,
+      128,
+      248,
+      258,
+      263,
+      311,
+      312,
+      317,
+      326,
+      332,
+      344,
+      386,
+      393,
+      398
+    ]
+  },
+  {
+    "blob": "d5f2e49dd0e1d127b2e3fcace93b4aeed8ef9b28",
+    "path": "admin-ui/src/components/credential-card.tsx",
+    "kind": "secret_assignment",
+    "lines": [
+      57
+    ]
+  },
+  {
+    "blob": "a7125d923f34583a2e8697accb3f568902c9a13b",
+    "path": "README.md",
+    "kind": "secret_assignment",
+    "lines": [
+      102,
+      115,
+      124,
+      128,
+      248,
+      258,
+      263,
+      311,
+      312,
+      317,
+      326,
+      332,
+      344,
+      386,
+      393,
+      398
+    ]
+  },
+  {
+    "blob": "a26b1455120a02cec90d744a837e1570d6d39022",
+    "path": "src/http_client.rs",
+    "kind": "url_auth",
+    "lines": [
+      132
+    ]
+  },
+  {
+    "blob": "29b52ca503377b86c13bc7fe4dc147edf906c60b",
+    "path": "README.md",
+    "kind": "secret_assignment",
+    "lines": [
+      102,
+      115,
+      124,
+      128,
+      248,
+      258,
+      263,
+      311,
+      312,
+      317,
+      326,
+      332,
+      344,
+      386,
+      393,
+      398
+    ]
+  },
+  {
+    "blob": "8c57407a4269674b6f43f72d67c75e9f5a8d272a",
+    "path": "config.example.json",
+    "kind": "secret_assignment",
+    "lines": [
+      4,
+      7
+    ]
+  },
+  {
+    "blob": "8f31b029796b776813887517a38cd52d28b0668a",
+    "path": "src/model/config.rs",
+    "kind": "secret_assignment",
+    "lines": [
+      417,
+      418,
+      420
+    ]
+  },
+  {
+    "blob": "8f31b029796b776813887517a38cd52d28b0668a",
+    "path": "src/model/config.rs",
+    "kind": "url_auth",
+    "lines": [
+      419
+    ]
+  },
+  {
+    "blob": "da3e868c6cc31d387f8deb508853eb123a77abdb",
+    "path": "README.md",
+    "kind": "secret_assignment",
+    "lines": [
+      102,
+      115,
+      124,
+      128,
+      243,
+      253,
+      258,
+      306,
+      307,
+      312,
+      321,
+      327,
+      339,
+      381,
+      388,
+      393
+    ]
+  },
+  {
+    "blob": "dfea970e9ae5090d4b52bd534702c2862c9c2958",
+    "path": "admin-ui/src/components/credential-card.tsx",
+    "kind": "secret_assignment",
+    "lines": [
+      57
+    ]
+  },
+  {
+    "blob": "c24a387d6f187d873861333bace6290929e059d3",
+    "path": "src/model/config.rs",
+    "kind": "secret_assignment",
+    "lines": [
+      407,
+      408,
+      410
+    ]
+  },
+  {
+    "blob": "c24a387d6f187d873861333bace6290929e059d3",
+    "path": "src/model/config.rs",
+    "kind": "url_auth",
+    "lines": [
+      409
+    ]
+  },
+  {
+    "blob": "d58f7bcc3127732f772429dd861e36c245e92031",
+    "path": "README.md",
+    "kind": "secret_assignment",
+    "lines": [
+      102,
+      115,
+      124,
+      128,
+      243,
+      253,
+      258,
+      306,
+      307,
+      312,
+      321,
+      327,
+      339,
+      381,
+      388,
+      393
+    ]
+  },
+  {
+    "blob": "a155663c33903d354ded272ad5a38034a1c0d1df",
+    "path": "admin-ui/src/components/credential-card.tsx",
+    "kind": "secret_assignment",
+    "lines": [
+      57
+    ]
+  },
+  {
+    "blob": "d975912749b4f8a7bb1b5fd2d18d2c40f7a2260d",
+    "path": "README.md",
+    "kind": "secret_assignment",
+    "lines": [
+      100,
+      113,
+      122,
+      126,
+      203,
+      213,
+      218,
+      259,
+      260,
+      265,
+      274,
+      280,
+      292,
+      334,
+      341,
+      346
+    ]
+  },
+  {
+    "blob": "25018cc3213227f99a76b0582dd19e861b1178c6",
+    "path": "config.example.json",
+    "kind": "secret_assignment",
+    "lines": [
+      4,
+      7
+    ]
+  },
+  {
+    "blob": "696e1f78bbce2eabc48b56b5ddd1fce688ccd1a1",
+    "path": "README.md",
+    "kind": "secret_assignment",
+    "lines": [
+      100,
+      113,
+      122,
+      126,
+      202,
+      212,
+      217,
+      258,
+      259,
+      264,
+      273,
+      279,
+      291,
+      333,
+      340,
+      345
+    ]
+  },
+  {
+    "blob": "4ab7edf11529626e01d8c574d18320e0f3dea9bc",
+    "path": "README.md",
+    "kind": "secret_assignment",
+    "lines": [
+      100,
+      113,
+      122,
+      126,
+      202,
+      212,
+      217,
+      258,
+      259,
+      264,
+      273,
+      279,
+      291,
+      333,
+      340,
+      345
+    ]
+  },
+  {
+    "blob": "91262264db6b09df288f364041b87fc2b82e979d",
+    "path": "README.md",
+    "kind": "secret_assignment",
+    "lines": [
+      100,
+      113,
+      122,
+      126,
+      202,
+      212,
+      217,
+      258,
+      259,
+      264,
+      273,
+      279,
+      291,
+      333,
+      340,
+      345
+    ]
+  },
+  {
+    "blob": "f4c018bdb6eebfbe559132570b47de42f76b0455",
+    "path": "README.md",
+    "kind": "secret_assignment",
+    "lines": [
+      100,
+      113,
+      122,
+      126,
+      202,
+      212,
+      217,
+      258,
+      259,
+      264,
+      273,
+      279,
+      291,
+      333,
+      340,
+      345
+    ]
+  },
+  {
+    "blob": "c12754cbbd4638a3e66f94e61c0cd316d62c78fa",
+    "path": "README.md",
+    "kind": "secret_assignment",
+    "lines": [
+      100,
+      113,
+      122,
+      126,
+      201,
+      211,
+      216,
+      256,
+      257,
+      262,
+      271,
+      277,
+      289,
+      331,
+      338,
+      343
+    ]
+  },
+  {
+    "blob": "5f393db96001e33abb2063229dc6b4c116b84a2c",
+    "path": "config.example.json",
+    "kind": "secret_assignment",
+    "lines": [
+      4,
+      7
+    ]
+  },
+  {
+    "blob": "d6079ea85176ec881607e7dc6b968d5ddc8c86e0",
+    "path": "credentials.example.multiple.json",
+    "kind": "secret_assignment",
+    "lines": [
+      3,
+      10
+    ]
+  },
+  {
+    "blob": "b9f759db1af87f1e1daac8748fb3f0f813bd7ae0",
+    "path": "README.md",
+    "kind": "secret_assignment",
+    "lines": [
+      100,
+      113,
+      122,
+      126,
+      200,
+      210,
+      215,
+      254,
+      255,
+      260,
+      269,
+      275,
+      287,
+      329,
+      336,
+      341
+    ]
+  },
+  {
+    "blob": "aa40772ed83bc245bed83d3eef68174ebe80fa9e",
+    "path": "README.md",
+    "kind": "secret_assignment",
+    "lines": [
+      98,
+      111,
+      120,
+      124,
+      198,
+      208,
+      213,
+      252,
+      253,
+      258,
+      267,
+      273,
+      285,
+      327,
+      334,
+      339
+    ]
+  },
+  {
+    "blob": "0a57a002a4b48726cbfe8ef00f4a966af6868e60",
+    "path": "credentials.example.multiple.json",
+    "kind": "secret_assignment",
+    "lines": [
+      3,
+      10
+    ]
+  },
+  {
+    "blob": "4e792113cae11aafcd43d2ef459fa61088a5e1d9",
+    "path": "README.md",
+    "kind": "secret_assignment",
+    "lines": [
+      85,
+      98,
+      107,
+      111,
+      185,
+      195,
+      200,
+      239,
+      240,
+      245,
+      254,
+      260,
+      272,
+      314,
+      321,
+      326
+    ]
+  },
+  {
+    "blob": "683a3c8c11db064073f64ba904e8e6a5f9343168",
+    "path": "README.md",
+    "kind": "secret_assignment",
+    "lines": [
+      83,
+      96,
+      105,
+      109,
+      183,
+      193,
+      198,
+      234,
+      235,
+      240,
+      249,
+      255
+    ]
+  },
+  {
+    "blob": "f266b8fda7ec2a3a9988fbc225b9c999bdfb24fd",
+    "path": "README.md",
+    "kind": "secret_assignment",
+    "lines": [
+      83,
+      96,
+      105,
+      109,
+      183,
+      193,
+      198,
+      234,
+      235,
+      240,
+      249,
+      255
+    ]
+  },
+  {
+    "blob": "9c33d1b399925829fb97d94b23138ac78d742389",
+    "path": "README.md",
+    "kind": "secret_assignment",
+    "lines": [
+      82,
+      95,
+      104,
+      108,
+      182,
+      192,
+      197,
+      233,
+      234,
+      239,
+      248,
+      254
+    ]
+  },
+  {
+    "blob": "005c9d5b873c6d1cf6ac116611a67c82ba0f11ce",
+    "path": "README.md",
+    "kind": "secret_assignment",
+    "lines": [
+      74,
+      82,
+      89,
+      98,
+      111,
+      112,
+      117,
+      126,
+      132,
+      156,
+      165
+    ]
+  },
+  {
+    "blob": "dbc09ef07d3dc37d8255718ec160349fa31f6330",
+    "path": "README.md",
+    "kind": "secret_assignment",
+    "lines": [
+      70,
+      78,
+      83,
+      91,
+      104,
+      105,
+      110,
+      119,
+      125,
+      147,
+      156
+    ]
+  },
+  {
+    "blob": "b9908ab5e44c961716035034634d364ee8a2ee44",
+    "path": "README.md",
+    "kind": "secret_assignment",
+    "lines": [
+      56,
+      64,
+      69,
+      77,
+      90,
+      91,
+      96,
+      105,
+      111,
+      133,
+      142
+    ]
+  },
+  {
+    "blob": "ee97e4ccbb1b63d441940127a47b447a97c3c4f4",
+    "path": "README.md",
+    "kind": "secret_assignment",
+    "lines": [
+      54,
+      62,
+      67,
+      75,
+      88,
+      89,
+      94,
+      103,
+      109,
+      131,
+      140
+    ]
+  },
+  {
+    "blob": "dd76ba48b8c305f0d492515e52a7af47596fe0f3",
+    "path": "README.md",
+    "kind": "secret_assignment",
+    "lines": [
+      53,
+      61,
+      66,
+      74,
+      87,
+      88,
+      93,
+      102,
+      108,
+      130,
+      139
+    ]
+  },
+  {
+    "blob": "b6aafc281ceb1996d0619824648e2d252e4b60da",
+    "path": "README.md",
+    "kind": "secret_assignment",
+    "lines": [
+      53,
+      61,
+      66,
+      74,
+      87,
+      88,
+      93,
+      102,
+      108,
+      130,
+      139
+    ]
+  },
+  {
+    "blob": "f85a9c92de01c0eebeddfa5219407c69647dce16",
+    "path": "README.md",
+    "kind": "secret_assignment",
+    "lines": [
+      53,
+      61,
+      66,
+      74,
+      87,
+      88,
+      93,
+      102,
+      108,
+      130,
+      139
+    ]
+  },
+  {
+    "blob": "b390bc51a2b768b41f67118ec2191849472a79c1",
+    "path": "README.md",
+    "kind": "secret_assignment",
+    "lines": [
+      53,
+      60,
+      65,
+      73,
+      85,
+      86,
+      91,
+      100,
+      106,
+      127,
+      136
+    ]
+  },
+  {
+    "blob": "ab3544a9294f893db5a11ea2a090d1fce0bc0750",
+    "path": "config.example.json",
+    "kind": "secret_assignment",
+    "lines": [
+      4,
+      6
+    ]
+  },
+  {
+    "blob": "2d6312a8ea189f742d59c9d99b6e714370669721",
+    "path": "README.md",
+    "kind": "secret_assignment",
+    "lines": [
+      46,
+      53,
+      58,
+      66,
+      78,
+      79,
+      84,
+      93,
+      99,
+      120,
+      129
+    ]
+  },
+  {
+    "blob": "0285953543a6d245d011ce0f19331860d4459a51",
+    "path": "README.md",
+    "kind": "secret_assignment",
+    "lines": [
+      46,
+      53,
+      58,
+      66,
+      78,
+      79,
+      84,
+      93,
+      99,
+      118,
+      127
+    ]
+  },
+  {
+    "blob": "105cfd50d48bdc96a9ce4e02e9e6f34e47d1ff7d",
+    "path": "credentials.example.idc.json",
+    "kind": "secret_assignment",
+    "lines": [
+      2
+    ]
+  },
+  {
+    "blob": "4c3817942a20bba3ce6ed8aab6ba7e414506d53f",
+    "path": "credentials.example.multiple.json",
+    "kind": "secret_assignment",
+    "lines": [
+      3,
+      9
+    ]
+  },
+  {
+    "blob": "1b1d6edf209b5f4f1fc268fcac43cfe53fa3a403",
+    "path": "credentials.example.social.json",
+    "kind": "secret_assignment",
+    "lines": [
+      2
+    ]
+  },
+  {
+    "blob": "1975b9f9b7b0a6d45e126fff39ea5da9d5055927",
+    "path": "README.md",
+    "kind": "secret_assignment",
+    "lines": [
+      41,
+      48,
+      53,
+      61,
+      73,
+      74,
+      79,
+      88,
+      94,
+      113,
+      122
+    ]
+  },
+  {
+    "blob": "3cc8348359010dc5526f3e76a852c55b5a0a85e1",
+    "path": "README.md",
+    "kind": "secret_assignment",
+    "lines": [
+      41,
+      48,
+      60,
+      72,
+      73,
+      78,
+      87,
+      93,
+      112,
+      121
+    ]
+  },
+  {
+    "blob": "60363b825ee3aa9e51c2434dae07fbbe6a4cc4d4",
+    "path": "config.example.json",
+    "kind": "secret_assignment",
+    "lines": [
+      4
+    ]
+  },
+  {
+    "blob": "c30eb5455a2d32a17138354dd7f2d0eefd2a28af",
+    "path": "README.md",
+    "kind": "secret_assignment",
+    "lines": [
+      38,
+      45,
+      57,
+      67,
+      68,
+      73,
+      79,
+      87
+    ]
+  },
+  {
+    "blob": "b7e7663d746d4644f1078ba60a88930e19ea7f40",
+    "path": "credentials.example.idc.json",
+    "kind": "secret_assignment",
+    "lines": [
+      2
+    ]
+  },
+  {
+    "blob": "4ae6a7b04f7e0fe9dd44fb520b4bf3e7ba1b9af8",
+    "path": "credentials.example.social.json",
+    "kind": "secret_assignment",
+    "lines": [
+      2
+    ]
+  },
+  {
+    "blob": "63a9538e996036564f3a4dc6795e6bd493fbdb68",
+    "path": "config.example.json",
+    "kind": "secret_assignment",
+    "lines": [
+      4,
+      11,
+      15
+    ]
+  },
+  {
+    "blob": "2dcbab0806657b88215808579c62651c2c538dd4",
+    "path": "README.md",
+    "kind": "secret_assignment",
+    "lines": [
+      38,
+      45,
+      56,
+      57
+    ]
+  },
+  {
+    "blob": "b37cceab3b3447f34e3d01b9f9e15d08b8546002",
+    "path": "config.example.json",
+    "kind": "secret_assignment",
+    "lines": [
+      4,
+      11
+    ]
+  },
+  {
+    "blob": "889b45ad05afdc7c6888711b1c019cd7c5a80894",
+    "path": "README.md",
+    "kind": "secret_assignment",
+    "lines": [
+      37,
+      52,
+      53
+    ]
+  },
+  {
+    "blob": "be202a9e559463bcf84701930d80fffec25975de",
+    "path": "config.example.json",
+    "kind": "secret_assignment",
+    "lines": [
+      4
+    ]
+  },
+  {
+    "blob": "ddabfe042da7510a74fa8485ba361805c0aecd1e",
+    "path": "README.md",
+    "kind": "secret_assignment",
+    "lines": [
+      38,
+      53,
+      54
+    ]
+  },
+  {
+    "blob": "b781e285cd45634c91b9015669009ce16e3ddcab",
+    "path": "README.md",
+    "kind": "secret_assignment",
+    "lines": [
+      38,
+      53,
+      54
+    ]
+  },
+  {
+    "blob": "3fcba67cf7fced1d90754881640bbbe053b761af",
+    "path": "README.md",
+    "kind": "secret_assignment",
+    "lines": [
+      38,
+      52,
+      53
+    ]
+  }
+]
