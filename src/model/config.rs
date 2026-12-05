@@ -466,14 +466,21 @@ impl Config {
             )
         {
             anyhow::ensure!(
-                crate::common::auth::is_valid_api_key(key),
-                "{field} 必须为非空的可打印 ASCII 字符，不能包含空白或逗号"
+                crate::common::auth::is_strong_api_key(key),
+                "{field} 必须为 32–256 位强随机 ASCII 字符串，不得包含空白、逗号或示例值"
             );
             if !keys.contains(key) {
                 keys.push(key.clone());
             }
         }
         anyhow::ensure!(!keys.is_empty(), "必须配置 apiKey 或至少一个 apiKeys 密钥");
+        if let Some(admin) = &self.admin_api_key {
+            anyhow::ensure!(
+                crate::common::auth::is_strong_api_key(admin),
+                "adminApiKey 必须为 32–256 位强随机密钥"
+            );
+            anyhow::ensure!(!keys.contains(admin), "adminApiKey 不能与客户端密钥复用");
+        }
         Ok(keys)
     }
 
@@ -518,7 +525,13 @@ impl Config {
             }
             Err(error) => return Err(error.into()),
         };
-        let mut config: Config = serde_json::from_str(&content)?;
+        crate::common::persistence::restrict_file(path)?;
+        let mut config: Config =
+            serde_json::from_str(&content).map_err(|_| anyhow::anyhow!("配置 JSON 格式无效"))?;
+        if config.api_key.is_some() || !config.api_keys.is_empty() || config.admin_api_key.is_some()
+        {
+            config.client_api_keys()?;
+        }
         config.validate_regions()?;
         config.config_path = Some(path.to_path_buf());
         Ok(config)
@@ -721,16 +734,22 @@ mod tests {
     fn client_keys_support_legacy_multi_key_and_combined_configs() {
         for (document, expected) in [
             (
-                serde_json::json!({"apiKey":"legacy-key"}),
-                vec!["legacy-key"],
+                serde_json::json!({"apiKey":"legacy-key-Q7x9Z2m4N6p8R1s3T5u0VwYz"}),
+                vec!["legacy-key-Q7x9Z2m4N6p8R1s3T5u0VwYz"],
             ),
             (
-                serde_json::json!({"apiKeys":["alice-key", "bob-key"]}),
-                vec!["alice-key", "bob-key"],
+                serde_json::json!({"apiKeys":["alice-key-Q7x9Z2m4N6p8R1s3T5u0VwYz", "bob-key-Q7x9Z2m4N6p8R1s3T5u0VwYz"]}),
+                vec![
+                    "alice-key-Q7x9Z2m4N6p8R1s3T5u0VwYz",
+                    "bob-key-Q7x9Z2m4N6p8R1s3T5u0VwYz",
+                ],
             ),
             (
-                serde_json::json!({"apiKey":"legacy-key", "apiKeys":["alice-key", "legacy-key", "alice-key"]}),
-                vec!["legacy-key", "alice-key"],
+                serde_json::json!({"apiKey":"legacy-key-Q7x9Z2m4N6p8R1s3T5u0VwYz", "apiKeys":["alice-key-Q7x9Z2m4N6p8R1s3T5u0VwYz", "legacy-key-Q7x9Z2m4N6p8R1s3T5u0VwYz", "alice-key-Q7x9Z2m4N6p8R1s3T5u0VwYz"]}),
+                vec![
+                    "legacy-key-Q7x9Z2m4N6p8R1s3T5u0VwYz",
+                    "alice-key-Q7x9Z2m4N6p8R1s3T5u0VwYz",
+                ],
             ),
         ] {
             let config: Config = serde_json::from_value(document).unwrap();
@@ -750,11 +769,11 @@ mod tests {
         for invalid in ["", " ", "secret with-space", "secret,joined", "密钥"] {
             for (document, field) in [
                 (
-                    serde_json::json!({"apiKey":invalid,"apiKeys":["valid-key"]}),
+                    serde_json::json!({"apiKey":invalid,"apiKeys":["valid-key-Q7x9Z2m4N6p8R1s3T5u0VwYz"]}),
                     "apiKey",
                 ),
                 (
-                    serde_json::json!({"apiKey":"valid-key","apiKeys":["also-valid",invalid]}),
+                    serde_json::json!({"apiKey":"valid-key-Q7x9Z2m4N6p8R1s3T5u0VwYz","apiKeys":["also-valid-Q7x9Z2m4N6p8R1s3T5u0VwYz",invalid]}),
                     "apiKeys[1]",
                 ),
             ] {
@@ -764,6 +783,27 @@ mod tests {
                 if invalid.len() > 1 {
                     assert!(!error.contains(invalid));
                 }
+            }
+        }
+    }
+
+    #[test]
+    fn startup_rejects_weak_and_reused_keys_without_echoing_values() {
+        let strong = "S7b4N9q2X5m8V1r6Z3k0H4j7L9w2P5t8";
+        for document in [
+            serde_json::json!({"apiKey":"short"}),
+            serde_json::json!({"apiKey":"a".repeat(64)}),
+            serde_json::json!({"apiKey":strong,"adminApiKey":"weak"}),
+            serde_json::json!({"apiKey":strong,"adminApiKey":strong}),
+            serde_json::json!({"apiKeys":[strong],"adminApiKey":strong}),
+        ] {
+            let path =
+                std::env::temp_dir().join(format!("kiro-key-policy-{}.json", uuid::Uuid::new_v4()));
+            std::fs::write(&path, document.to_string()).unwrap();
+            let error = Config::load(&path).unwrap_err().to_string();
+            std::fs::remove_file(path).unwrap();
+            for value in [strong, "short", "weak"] {
+                assert!(!error.contains(value));
             }
         }
     }

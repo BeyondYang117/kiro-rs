@@ -175,7 +175,12 @@ impl KiroProvider {
 
     fn capture_upstream_debug(&self, body: &str, credentials: &KiroCredentials, token: &str) {
         let config = self.token_manager.config();
-        let mut secrets: Vec<_> = config.api_keys.iter().map(String::as_str).collect();
+        let current_keys = self.token_manager.client_keys.read().clone();
+        let mut secrets: Vec<_> = current_keys
+            .iter()
+            .chain(config.api_keys.iter())
+            .map(String::as_str)
+            .collect();
         secrets.push(token);
         secrets.extend(
             [

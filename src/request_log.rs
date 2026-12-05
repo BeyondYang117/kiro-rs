@@ -467,6 +467,7 @@ impl LogStore {
             options.mode(0o600);
         }
         options.open(path)?;
+        crate::common::persistence::restrict_sqlite(path)?;
         let connection = Connection::open(path)?;
         connection.busy_timeout(std::time::Duration::from_secs(5))?;
         connection.execute_batch("

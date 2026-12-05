@@ -8,9 +8,9 @@ use axum::{
 use std::{path::PathBuf, sync::Arc};
 use tower::ServiceExt;
 
-const LEGACY: &str = "private-legacy-client-secret";
-const OTHER: &str = "private-other-client-secret";
-const ADMIN: &str = "private-admin-secret";
+const LEGACY: &str = "private-legacy-client-secret-Q7x9Z2m4N6p8R1s3T5u0VwYz";
+const OTHER: &str = "private-other-client-secret-Q7x9Z2m4N6p8R1s3T5u0VwYz";
+const ADMIN: &str = "private-admin-secret-Q7x9Z2m4N6p8R1s3T5u0VwYz";
 
 struct Fixture {
     directory: PathBuf,
@@ -43,9 +43,9 @@ impl Fixture {
         }
     }
 
-    fn router(config: Config, manager: Arc<MultiTokenManager>) -> Router {
-        crate::anthropic::create_router_with_provider(
-            config.client_api_keys().unwrap(),
+    fn router(_config: Config, manager: Arc<MultiTokenManager>) -> Router {
+        crate::anthropic::create_router_with_shared_keys(
+            manager.client_keys.clone(),
             None,
             true,
             true,
@@ -157,18 +157,9 @@ async fn key_routes_require_admin_authentication_before_parsing_and_lists_are_ma
 }
 
 #[tokio::test]
-async fn creation_is_persisted_shown_once_and_authentication_changes_only_after_restart() {
+async fn creation_is_persisted_shown_once_and_immediately_active() {
     let fixture = Fixture::new();
     let before = fixture.document();
-    #[cfg(unix)]
-    let before_permissions = {
-        use std::os::unix::fs::PermissionsExt;
-        std::fs::metadata(fixture.path())
-            .unwrap()
-            .permissions()
-            .mode()
-            & 0o777
-    };
     let state = fixture.state().await;
     let (status, created) = fixture
         .call(
@@ -189,8 +180,8 @@ async fn creation_is_persisted_shown_once_and_authentication_changes_only_after_
         .find(|item| item["id"] == key_id(key))
         .unwrap();
     assert_eq!(new_item["configured"], true);
-    assert_eq!(new_item["active"], false);
-    assert_eq!(created["state"]["restartRequired"], true);
+    assert_eq!(new_item["active"], true);
+    assert_eq!(created["state"]["restartRequired"], false);
     let saved = fixture.document();
     for field in ["apiKey", "adminApiKey", "extension", "concurrency"] {
         assert_eq!(saved[field], before[field]);
@@ -201,7 +192,7 @@ async fn creation_is_persisted_shown_once_and_authentication_changes_only_after_
         call(&fixture.app, "GET", "/v1/models", String::new(), Some(key))
             .await
             .0,
-        StatusCode::UNAUTHORIZED
+        StatusCode::OK
     );
 
     let config = Config::load(fixture.path()).unwrap();
@@ -224,7 +215,7 @@ async fn creation_is_persisted_shown_once_and_authentication_changes_only_after_
                 .permissions()
                 .mode()
                 & 0o777,
-            before_permissions
+            0o600
         );
     }
 }
@@ -244,26 +235,30 @@ async fn deletion_removes_legacy_and_array_duplicates_and_cannot_remove_last_key
     let saved = fixture.document();
     assert!(saved.get("apiKey").is_none());
     assert_eq!(saved["apiKeys"], json!([OTHER]));
-    let pending = deleted["keys"]
-        .as_array()
-        .unwrap()
-        .iter()
-        .find(|item| item["id"] == key_id(LEGACY))
-        .unwrap();
-    assert_eq!(pending["configured"], false);
-    assert_eq!(pending["active"], true);
-    assert_eq!(
-        call(
-            &fixture.app,
-            "GET",
-            "/v1/models",
-            String::new(),
-            Some(LEGACY)
-        )
-        .await
-        .0,
-        StatusCode::OK
+    assert_eq!(deleted["restartRequired"], false);
+    assert!(
+        !deleted["keys"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .any(|item| item["id"] == key_id(LEGACY))
     );
+    for prefix in ["/v1", "/cc/v1"] {
+        for (key, expected) in [(LEGACY, StatusCode::UNAUTHORIZED), (OTHER, StatusCode::OK)] {
+            assert_eq!(
+                call(
+                    &fixture.app,
+                    "GET",
+                    &format!("{prefix}/models"),
+                    String::new(),
+                    Some(key)
+                )
+                .await
+                .0,
+                expected
+            );
+        }
+    }
     assert_eq!(
         fixture
             .call(
@@ -328,9 +323,8 @@ async fn invalid_duplicate_and_admin_keys_are_rejected_without_changes_or_secret
             json!({"revision":state["revision"],"key":"short"}),
         )
         .await;
-    assert_eq!(status, StatusCode::OK);
-    assert_eq!(created["key"], "short");
-    assert!(!created["state"].to_string().contains("short"));
+    assert_eq!(status, StatusCode::BAD_REQUEST);
+    assert!(!created.to_string().contains("short"));
 }
 
 #[tokio::test]
@@ -349,7 +343,7 @@ async fn key_conflicts_do_not_overwrite_concurrent_edits_and_settings_preserve_k
         .call(
             "POST",
             "/api/admin/client-keys",
-            json!({"revision":state["revision"],"key":"new-manual-secret"}),
+            json!({"revision":state["revision"],"key":"new-manual-secret-Q7x9Z2m4N6p8R1s3T5u0VwYz"}),
         )
         .await;
     assert_eq!(status, StatusCode::OK);
@@ -380,7 +374,7 @@ async fn key_conflicts_do_not_overwrite_concurrent_edits_and_settings_preserve_k
     document["apiKeys"]
         .as_array_mut()
         .unwrap()
-        .push(json!("external-key"));
+        .push(json!("external-key-Q7x9Z2m4N6p8R1s3T5u0VwYz"));
     std::fs::write(fixture.path(), document.to_string()).unwrap();
     assert_eq!(
         fixture
@@ -416,11 +410,11 @@ async fn key_conflicts_do_not_overwrite_concurrent_edits_and_settings_preserve_k
 
 #[test]
 fn unknown_config_path_is_read_only_and_invalid_files_return_sanitized_errors() {
-    let config: Config = serde_json::from_value(json!({"apiKey":"short"})).unwrap();
+    let config: Config = serde_json::from_value(json!({"apiKey":OTHER})).unwrap();
     let manager = MultiTokenManager::new(config, vec![], None, None, true).unwrap();
     let state = read(&manager).unwrap();
     assert!(!state.can_save);
-    assert_eq!(state.keys[0].masked_key, "••••••••");
+    assert!(!state.keys[0].masked_key.contains(OTHER));
     assert!(
         add(
             &manager,
@@ -440,4 +434,123 @@ fn unknown_config_path_is_read_only_and_invalid_files_return_sanitized_errors() 
     let error = read(&fixture.manager).err().unwrap();
     assert_eq!(error.status_code(), StatusCode::INTERNAL_SERVER_ERROR);
     assert!(!error.to_string().contains("private-malformed-secret"));
+}
+
+#[cfg(unix)]
+#[tokio::test]
+async fn failed_persistence_keeps_runtime_keys_and_disk_unchanged() {
+    use std::os::unix::fs::PermissionsExt;
+    let fixture = Fixture::new();
+    let state = fixture.state().await;
+    let before = std::fs::read(fixture.path()).unwrap();
+    let permissions = std::fs::metadata(&fixture.directory).unwrap().permissions();
+    std::fs::set_permissions(&fixture.directory, std::fs::Permissions::from_mode(0o500)).unwrap();
+    let probe = fixture.directory.join("permission-probe");
+    if std::fs::write(&probe, []).is_ok() {
+        std::fs::set_permissions(&fixture.directory, permissions).unwrap();
+        std::fs::remove_file(probe).unwrap();
+        return; // Root bypasses permissions; the ordinary-user path exercises failed rename/create.
+    }
+    let result = fixture
+        .call(
+            "DELETE",
+            &format!("/api/admin/client-keys/{}", key_id(LEGACY)),
+            json!({"revision":state["revision"]}),
+        )
+        .await;
+    std::fs::set_permissions(&fixture.directory, permissions).unwrap();
+    assert_eq!(result.0, StatusCode::INTERNAL_SERVER_ERROR);
+    assert_eq!(std::fs::read(fixture.path()).unwrap(), before);
+    for prefix in ["/v1", "/cc/v1"] {
+        assert_eq!(
+            call(
+                &fixture.app,
+                "GET",
+                &format!("{prefix}/models"),
+                String::new(),
+                Some(LEGACY)
+            )
+            .await
+            .0,
+            StatusCode::OK
+        );
+    }
+}
+
+#[tokio::test]
+async fn concurrent_key_mutations_publish_only_the_winning_revision() {
+    let fixture = Fixture::new();
+    let state = fixture.state().await;
+    let revision = state["revision"].as_str().unwrap().to_owned();
+    let mut workers = Vec::new();
+    for _ in 0..2 {
+        let manager = fixture.manager.clone();
+        let revision = revision.clone();
+        workers.push(std::thread::spawn(move || {
+            add(
+                &manager,
+                AddKeyRequest {
+                    revision,
+                    key: None,
+                },
+            )
+        }));
+    }
+    let mut successes = 0;
+    for worker in workers {
+        match worker.join().unwrap() {
+            Ok(created) => {
+                successes += 1;
+                assert_eq!(
+                    call(
+                        &fixture.app,
+                        "GET",
+                        "/cc/v1/models",
+                        String::new(),
+                        Some(&created.key)
+                    )
+                    .await
+                    .0,
+                    StatusCode::OK
+                );
+            }
+            Err(error) => assert_eq!(error.status_code(), StatusCode::CONFLICT),
+        }
+    }
+    assert_eq!(successes, 1);
+    assert!(!read(&fixture.manager).unwrap().restart_required);
+}
+
+#[tokio::test]
+async fn disk_admin_rotation_cannot_publish_the_still_running_admin_key_as_client() {
+    let fixture = Fixture::new();
+    let mut document = fixture.document();
+    document["adminApiKey"] = json!("S7b4N9q2X5m8V1r6Z3k0H4j7L9w2P5t8");
+    document["apiKeys"]
+        .as_array_mut()
+        .unwrap()
+        .push(json!(ADMIN));
+    std::fs::write(fixture.path(), document.to_string()).unwrap();
+    let state = fixture.state().await;
+    let result = fixture
+        .call(
+            "POST",
+            "/api/admin/client-keys",
+            json!({"revision":state["revision"]}),
+        )
+        .await;
+    assert_eq!(result.0, StatusCode::BAD_REQUEST);
+    assert_eq!(fixture.document(), document);
+    assert_eq!(
+        call(
+            &fixture.app,
+            "GET",
+            "/v1/models",
+            String::new(),
+            Some(ADMIN)
+        )
+        .await
+        .0,
+        StatusCode::UNAUTHORIZED
+    );
 }

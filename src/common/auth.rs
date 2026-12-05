@@ -14,6 +14,18 @@ pub(crate) fn is_valid_api_key(key: &str) -> bool {
             .all(|byte| byte.is_ascii_graphic() && byte != b',')
 }
 
+/// Provisioning policy; use generated random keys because complexity is not entropy.
+pub(crate) fn is_strong_api_key(key: &str) -> bool {
+    is_valid_api_key(key)
+        && (32..=256).contains(&key.len())
+        && key.bytes().collect::<std::collections::HashSet<_>>().len() >= 12
+        && !["your-", "example", "changeme", "password", "replace-me"]
+            .iter()
+            .any(|marker| key.to_ascii_lowercase().contains(marker))
+}
+
+pub(crate) type ClientKeys = std::sync::Arc<parking_lot::RwLock<Vec<String>>>;
+
 fn single_header(request: &Request<Body>, name: header::HeaderName) -> Option<Option<&str>> {
     let mut values = request.headers().get_all(name).iter();
     let value = values.next();
@@ -131,7 +143,7 @@ mod tests {
     #[tokio::test]
     async fn multiple_client_keys_work_on_all_routes_and_keep_admin_separate() {
         let config: Config = serde_json::from_value(serde_json::json!({
-            "apiKey":"legacy-key", "apiKeys":["alice-key", "bob-key"]
+            "apiKey":"legacy-key-Q7x9Z2m4N6p8R1s3T5u0VwYz", "apiKeys":["alice-key-Q7x9Z2m4N6p8R1s3T5u0VwYz", "bob-key-Q7x9Z2m4N6p8R1s3T5u0VwYz"]
         }))
         .unwrap();
         let keys = config.client_api_keys().unwrap();
@@ -145,9 +157,9 @@ mod tests {
                 ("POST", "/messages/count_tokens", 200),
             ] {
                 for key in [
-                    "legacy-key",
-                    "alice-key",
-                    "bob-key",
+                    "legacy-key-Q7x9Z2m4N6p8R1s3T5u0VwYz",
+                    "alice-key-Q7x9Z2m4N6p8R1s3T5u0VwYz",
+                    "bob-key-Q7x9Z2m4N6p8R1s3T5u0VwYz",
                     "admin-key",
                     "unknown-key",
                 ] {
@@ -178,7 +190,12 @@ mod tests {
                 }
             }
         }
-        for key in ["legacy-key", "alice-key", "bob-key", "admin-key"] {
+        for key in [
+            "legacy-key-Q7x9Z2m4N6p8R1s3T5u0VwYz",
+            "alice-key-Q7x9Z2m4N6p8R1s3T5u0VwYz",
+            "bob-key-Q7x9Z2m4N6p8R1s3T5u0VwYz",
+            "admin-key",
+        ] {
             let request = Request::builder()
                 .uri("/api/admin/credentials")
                 .header("x-api-key", key)
@@ -197,16 +214,19 @@ mod tests {
         for path in ["/v1/models", "/cc/v1/models"] {
             let request = Request::builder()
                 .uri(path)
-                .header("x-api-key", "alice-key")
-                .header("authorization", "Bearer bob-key")
+                .header("x-api-key", "alice-key-Q7x9Z2m4N6p8R1s3T5u0VwYz")
+                .header("authorization", "Bearer bob-key-Q7x9Z2m4N6p8R1s3T5u0VwYz")
                 .body(Body::empty())
                 .unwrap();
             assert_eq!(app.clone().oneshot(request).await.unwrap().status(), 401);
         }
 
         // Removing one key on restart revokes only that key.
-        let app = app_with_client_keys(&["alice-key"], "admin-key");
-        for (key, status) in [("alice-key", 200), ("bob-key", 401)] {
+        let app = app_with_client_keys(&["alice-key-Q7x9Z2m4N6p8R1s3T5u0VwYz"], "admin-key");
+        for (key, status) in [
+            ("alice-key-Q7x9Z2m4N6p8R1s3T5u0VwYz", 200),
+            ("bob-key-Q7x9Z2m4N6p8R1s3T5u0VwYz", 401),
+        ] {
             let request = Request::builder()
                 .uri("/v1/models")
                 .header("x-api-key", key)
@@ -350,11 +370,11 @@ mod tests {
             assert!(!is_valid_api_key(key));
             let app = app(key);
             for path in ["/v1/models", "/cc/v1/models", "/api/admin/credentials"] {
-                let request = Request::builder()
-                    .uri(path)
-                    .header("x-api-key", key)
-                    .body(Body::empty())
-                    .unwrap();
+                let mut request = Request::builder().uri(path);
+                if let Ok(value) = HeaderValue::from_bytes(key.as_bytes()) {
+                    request = request.header("x-api-key", value);
+                }
+                let request = request.body(Body::empty()).unwrap();
                 assert_eq!(app.clone().oneshot(request).await.unwrap().status(), 401);
             }
         }

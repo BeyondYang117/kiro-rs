@@ -1,0 +1,38 @@
+{
+  "verified_at_utc": "2026-12-05T12:28:01.781229+00:00",
+  "rust_tests": {
+    "command": "cargo test --locked --no-default-features --bin kiro-rs",
+    "passed": 629,
+    "failed": 0,
+    "ignored_live": 11
+  },
+  "rust_build": "cargo build --locked --no-default-features: passed",
+  "default_tls_check": "cargo check --locked: passed",
+  "frontend_tests": {
+    "passed": 10,
+    "failed": 0
+  },
+  "frontend_build": "passed",
+  "binary_smoke": "tools/security_smoke.py: passed; synthetic accounts only",
+  "browser": "login page and synthetic ClientKeysPanel interactions checked; temporary harness removed",
+  "docker": {
+    "platform": "linux/arm64",
+    "build_profile": "docker-dev",
+    "smoke": "tools/security_docker_smoke.py: passed; --network none; container and anonymous volume removed",
+    "tag": "kiro-rs:security-review-20261205",
+    "image_id": "sha256:65d66a0e261764236b447c039f1efd0c03240d2ff064c2e9efafbe6448ae83b7",
+    "archive_path": "target/security/kiro-rs-arm64-security-review.tar",
+    "archive_bytes": 10540544,
+    "archive_sha256": "d7f89081996556cece7383d82ae6ec9f0d15e4325dbf8c51f5e4eba08968921c"
+  },
+  "production_deployed": false,
+  "real_credentials_revoked": false,
+  "production_evidence_acquired": false,
+  "known_remaining_items": [
+    "chrono maintenance warning",
+    "production logs/time/HTTPS/network boundary unknown",
+    "platform-specific revocation and production deployment pending",
+    "arbitrary opaque free-text secrets cannot be completely detected",
+    "independent review pending"
+  ]
+}

@@ -37,7 +37,7 @@ export function LoginPage({ onLogin }: LoginPageProps) {
           </div>
           <CardTitle className="text-2xl">Kiro Admin</CardTitle>
           <CardDescription>
-            请输入 Admin API Key 以访问管理面板
+            请输入 Admin API Key。密钥仅保留在当前页面，刷新或关闭后需重新登录。
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -45,6 +45,7 @@ export function LoginPage({ onLogin }: LoginPageProps) {
             <div className="space-y-2">
               <Input
                 type="password"
+                autoComplete="off"
                 placeholder="Admin API Key"
                 value={apiKey}
                 onChange={(e) => setApiKey(e.target.value)}

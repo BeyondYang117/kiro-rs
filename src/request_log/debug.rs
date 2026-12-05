@@ -16,7 +16,7 @@ pub(crate) struct DebugJson {
     omitted_reason: Option<String>,
 }
 
-fn sensitive_key(key: &str) -> bool {
+pub(super) fn sensitive_key(key: &str) -> bool {
     let key: String = key
         .chars()
         .filter(|c| c.is_ascii_alphanumeric())
@@ -50,7 +50,7 @@ fn sensitive_key(key: &str) -> bool {
         || key.ends_with("secret")
 }
 
-fn safe_text(text: &str, secrets: &[&str]) -> String {
+pub(super) fn safe_text(text: &str, secrets: &[&str]) -> String {
     let mut text = text.to_owned();
     // A shorter configured key may prefix another credential. Replace complete
     // values first so the longer credential cannot leave an exposed suffix.

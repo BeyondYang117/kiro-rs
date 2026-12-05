@@ -35,7 +35,9 @@ mod websearch;
 
 pub(crate) use converter::is_non_claude;
 pub(crate) use converter::map_model;
+#[cfg(test)]
 pub use router::create_router_with_provider;
+pub(crate) use router::create_router_with_shared_keys;
 pub(crate) use upstream::UpstreamResponseDecoder;
 
 #[cfg(test)]

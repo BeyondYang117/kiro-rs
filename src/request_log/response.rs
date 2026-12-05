@@ -1,5 +1,8 @@
 //! Bounded previews of the response delivered to the client, including SSE deltas.
-use super::{Value, redact};
+use super::{
+    Value,
+    debug::{safe_text, sensitive_key},
+};
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
 
@@ -55,7 +58,7 @@ impl Budget {
         }
         self.nodes -= 1;
         match value {
-            Value::String(text) => Value::String(self.text(text)),
+            Value::String(text) => Value::String(self.text(&safe_text(text, &[]))),
             Value::Array(values) => {
                 self.truncated |= values.len() > MAX_BLOCKS as usize;
                 Value::Array(
@@ -74,7 +77,12 @@ impl Budget {
                         break;
                     }
                     self.bytes -= key.len();
-                    result.insert(key.clone(), self.copy(value, depth + 1));
+                    let copied = if sensitive_key(key) {
+                        Value::String(self.text("[REDACTED]"))
+                    } else {
+                        self.copy(value, depth + 1)
+                    };
+                    result.insert(key.clone(), copied);
                 }
                 Value::Object(result)
             }
@@ -85,12 +93,11 @@ impl Budget {
 
 fn redact_value(value: &mut Value) {
     match value {
-        Value::String(text) => *text = redact(text),
+        Value::String(text) => *text = safe_text(text, &[]),
         Value::Array(values) => values.iter_mut().for_each(redact_value),
         Value::Object(fields) => {
             for (key, value) in fields {
-                let probe = format!("{key}=preview-secret");
-                if redact(&probe) != probe {
+                if sensitive_key(key) {
                     *value = Value::String("[REDACTED]".into());
                 } else {
                     redact_value(value);
@@ -111,7 +118,7 @@ impl ResponsePreview {
             content: content.as_array().cloned().unwrap_or_default(),
             stop_reason: message["stop_reason"]
                 .as_str()
-                .map(|s| redact(&s.chars().take(256).collect::<String>())),
+                .map(|s| safe_text(s, &[]).chars().take(256).collect::<String>()),
             truncated: budget.truncated,
         })
     }
@@ -193,7 +200,7 @@ impl StreamResponsePreview {
             Some("message_delta") => {
                 self.stop_reason = event["delta"]["stop_reason"]
                     .as_str()
-                    .map(|s| redact(&s.chars().take(256).collect::<String>()));
+                    .map(|s| safe_text(s, &[]).chars().take(256).collect::<String>());
             }
             _ => {}
         }
@@ -209,7 +216,10 @@ impl StreamResponsePreview {
             {
                 fields.insert(
                     "input".into(),
-                    serde_json::from_str(&input).unwrap_or(Value::String(input)),
+                    serde_json::from_str(&input).unwrap_or_else(|_| {
+                        self.budget.truncated = true;
+                        Value::String("[OMITTED: incomplete tool JSON]".into())
+                    }),
                 );
             }
         }
@@ -223,5 +233,40 @@ impl StreamResponsePreview {
             stop_reason: self.stop_reason,
             truncated: self.budget.truncated || budget.truncated,
         })
+    }
+}
+
+#[cfg(test)]
+mod security_tests {
+    use super::*;
+    use serde_json::json;
+
+    #[test]
+    fn previews_redact_nested_secret_collections_and_incomplete_tool_json() {
+        let secret = "opaque-sensitive-sentinel";
+        for field in ["apiKeys", "credentials", "cookie", "privateKey"] {
+            let message = json!({"content":[{"type":"tool_use", "input":{field:[secret]}}]});
+            let preview = ResponsePreview::from_message(&message).unwrap();
+            assert!(!serde_json::to_string(&preview).unwrap().contains(secret));
+            let mut stream = StreamResponsePreview::default();
+            stream.observe(&json!({"type":"content_block_start", "index":0, "content_block":{"type":"tool_use","input":{}}}));
+            let input = json!({field:[secret]}).to_string();
+            for fragment in input.as_bytes().chunks(3) {
+                stream.observe(&json!({"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":std::str::from_utf8(fragment).unwrap()}}));
+            }
+            assert!(
+                !serde_json::to_string(&stream.finish().unwrap())
+                    .unwrap()
+                    .contains(secret)
+            );
+        }
+        let mut stream = StreamResponsePreview::default();
+        stream.observe(&json!({"type":"content_block_start", "index":0, "content_block":{"type":"tool_use","input":{}}}));
+        stream.observe(&json!({"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":format!("{{\"apiKeys\":[\"{secret}")}}));
+        assert!(
+            !serde_json::to_string(&stream.finish().unwrap())
+                .unwrap()
+                .contains(secret)
+        );
     }
 }

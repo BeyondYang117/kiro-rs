@@ -19,7 +19,7 @@ use super::types::ErrorResponse;
 #[derive(Clone)]
 pub struct AppState {
     /// 客户端 API 密钥集合，路由克隆时共享。
-    pub api_keys: Arc<[String]>,
+    pub api_keys: auth::ClientKeys,
     /// Kiro Provider（可选，用于实际 API 调用）
     /// 内部使用 MultiTokenManager，已支持线程安全的多凭据管理
     pub kiro_provider: Option<Arc<KiroProvider>>,
@@ -38,7 +38,9 @@ impl AppState {
         extract_thinking: bool,
     ) -> Self {
         Self {
-            api_keys: api_keys.into_iter().map(Into::into).collect(),
+            api_keys: Arc::new(parking_lot::RwLock::new(
+                api_keys.into_iter().map(Into::into).collect(),
+            )),
             kiro_provider: None,
             extract_thinking,
             force_stream: false,
@@ -59,7 +61,8 @@ pub async fn auth_middleware(
     request: Request<Body>,
     next: Next,
 ) -> Response {
-    let response = if auth::authenticate_any(&request, &state.api_keys) {
+    let authenticated = auth::authenticate_any(&request, &state.api_keys.read());
+    let response = if authenticated {
         next.run(request).await
     } else {
         let error = ErrorResponse::authentication_error();
@@ -91,7 +94,8 @@ pub(super) async fn capture_debug_request(
     let (parts, body) = request.into_parts();
     match axum::body::to_bytes(body, 50 * 1024 * 1024).await {
         Ok(bytes) => {
-            let secrets: Vec<_> = state.api_keys.iter().map(String::as_str).collect();
+            let keys = state.api_keys.read().clone();
+            let secrets: Vec<_> = keys.iter().map(String::as_str).collect();
             state
                 .kiro_provider
                 .as_ref()

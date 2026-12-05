@@ -183,8 +183,8 @@ async fn main() {
     });
 
     // 构建 Anthropic API 路由（profile_arn 由 provider 层根据实际凭据动态注入）
-    let anthropic_app = anthropic::create_router_with_provider(
-        api_keys,
+    let anthropic_app = anthropic::create_router_with_shared_keys(
+        token_manager.client_keys.clone(),
         Some(kiro_provider),
         config.extract_thinking,
         config.cc_buffered_stream,

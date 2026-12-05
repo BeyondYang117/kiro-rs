@@ -1,0 +1,32 @@
+{
+  "checked_at_utc": "2026-12-05T12:20:53.440525+00:00",
+  "rust_database": {
+    "advisory-count": 1617,
+    "last-commit": "7720381ba9643c278c87f0a39c94c5e129d1522d",
+    "last-updated": "2026-12-05T00:15:37+01:00"
+  },
+  "rust_vulnerabilities": {
+    "found": false,
+    "count": 0,
+    "list": []
+  },
+  "rust_warnings": [
+    {
+      "kind": "unmaintained",
+      "package": "chrono",
+      "version": "0.4.45",
+      "advisory": "RUSTSEC-2026-0543"
+    }
+  ],
+  "npm_vulnerabilities": {
+    "info": 0,
+    "low": 0,
+    "moderate": 0,
+    "high": 0,
+    "critical": 0
+  },
+  "lockfile_sha256": {
+    "Cargo.lock": "80e1c4976ed1dc45cc9f1c68da7e3401bcb7ec111ae66d273e66a999c4fb1c4a",
+    "admin-ui/pnpm-lock.yaml": "a25e4983a753849b59b19abf8bc82c53f41f9b1a02f6782cc2dbfdfc18d410e2"
+  }
+}

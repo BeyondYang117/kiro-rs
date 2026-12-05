@@ -91,7 +91,8 @@ pub(super) fn read_document(path: &Path) -> Result<Value, AdminServiceError> {
 }
 
 fn settings_from_document(document: &Value) -> Result<SystemSettings, AdminServiceError> {
-    let config: Config = serde_json::from_value(document.clone()).map_err(storage_error)?;
+    let config: Config =
+        serde_json::from_value(document.clone()).map_err(|_| storage_error("配置字段类型无效"))?;
     Ok(SystemSettings::from(&config))
 }
 
@@ -329,8 +330,8 @@ mod tests {
             std::fs::write(
                 &path,
                 serde_json::json!({
-                    "apiKey":"private-api-key", "adminApiKey":"private-admin-key",
-                    "apiKeys":["private-alice-key", "private-bob-key"],
+                    "apiKey":"private-api-key-Q7x9Z2m4N6p8R1s3T5u0VwYz", "adminApiKey":"private-admin-key-Q7x9Z2m4N6p8R1s3T5u0VwYz",
+                    "apiKeys":["private-alice-key-Q7x9Z2m4N6p8R1s3T5u0VwYz", "private-bob-key-Q7x9Z2m4N6p8R1s3T5u0VwYz"],
                     "countTokensApiKey":"private-count-key", "proxyPassword":"private-password",
                     "proxyUrl":"http://user:private-secret@localhost:8080/path?private-query",
                     "endpoints":{"ide":{"customSecret":"private-endpoint-secret"}},
@@ -498,7 +499,10 @@ mod tests {
         );
         let document: Value =
             serde_json::from_slice(&std::fs::read(fixture.path()).unwrap()).unwrap();
-        assert_eq!(document["apiKey"], "private-api-key");
+        assert_eq!(
+            document["apiKey"],
+            "private-api-key-Q7x9Z2m4N6p8R1s3T5u0VwYz"
+        );
         assert_eq!(
             document["endpoints"]["ide"]["customSecret"],
             "private-endpoint-secret"

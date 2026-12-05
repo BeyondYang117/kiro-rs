@@ -1,4 +1,4 @@
-//! 调用密钥单独管理：列表脱敏、创建时展示一次、保存后重启生效。
+//! 调用密钥单独管理：列表脱敏、创建时展示一次、保存后立即生效。
 use axum::{Json, extract::State, response::IntoResponse};
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
@@ -79,14 +79,17 @@ fn keys(config: &Config) -> Result<Vec<String>, AdminServiceError> {
         .map_err(|_| invalid("调用密钥配置无效，请检查 apiKey 和 apiKeys"))
 }
 
-fn response(document: &Value, running: &Config) -> Result<KeysResponse, AdminServiceError> {
+fn response(
+    document: &Value,
+    running: &Config,
+    running_keys: &[String],
+) -> Result<KeysResponse, AdminServiceError> {
     let config = saved_config(document)?;
     let saved_keys = keys(&config)?;
-    let running_keys = keys(running)?;
     let restart_required = saved_keys.len() != running_keys.len()
         || saved_keys.iter().any(|key| !running_keys.contains(key));
     let mut all_keys = saved_keys.clone();
-    for key in &running_keys {
+    for key in running_keys {
         if !all_keys.contains(key) {
             all_keys.push(key.clone());
         }
@@ -120,7 +123,7 @@ pub(super) fn read(manager: &MultiTokenManager) -> Result<KeysResponse, AdminSer
         } else {
             serde_json::to_value(config).map_err(storage_error)?
         };
-        response(&document, config)
+        response(&document, config, &manager.client_keys.read())
     })
 }
 
@@ -135,9 +138,9 @@ pub(super) fn add(
             uuid::Uuid::new_v4().simple()
         )
     });
-    if !crate::common::auth::is_valid_api_key(&key) {
+    if !crate::common::auth::is_strong_api_key(&key) {
         return Err(invalid(
-            "密钥必须为非空的可打印 ASCII 字符，不能包含空白或逗号",
+            "密钥必须为 32–256 位强随机 ASCII 字符，不得包含空白、逗号或示例值",
         ));
     }
     manager.with_configuration(|config, _| {
@@ -160,8 +163,18 @@ pub(super) fn add(
         let mut api_keys = saved.api_keys;
         api_keys.push(key.clone());
         document["apiKeys"] = json!(api_keys);
-        let state = response(&document, config)?;
+        let updated = keys(&saved_config(&document)?)?;
+        if config
+            .admin_api_key
+            .as_ref()
+            .is_some_and(|admin| updated.contains(admin))
+        {
+            return Err(invalid("调用密钥不能与当前管理密钥相同"));
+        }
+        // Publish only after persistence succeeds, under the configuration lock.
         config.save_document(&document).map_err(storage_error)?;
+        *manager.client_keys.write() = updated;
+        let state = response(&document, config, &manager.client_keys.read())?;
         Ok(CreatedKeyResponse { key, state })
     })
 }
@@ -187,7 +200,7 @@ pub(super) fn delete(
         if saved_keys.len() == 1 {
             return Err(invalid("至少保留一个调用密钥，请先添加替代密钥"));
         }
-        // 同时移除旧字段和数组中的重复项，确保重启后真正撤销。
+        // 同时移除旧字段和数组中的重复项，确保当前进程立即撤销。
         if saved.api_key.as_ref().is_some_and(|key| key_id(key) == id) {
             document.as_object_mut().unwrap().remove("apiKey");
         }
@@ -198,8 +211,18 @@ pub(super) fn delete(
                 .filter(|key| key_id(key) != id)
                 .collect::<Vec<_>>()
         );
-        let state = response(&document, config)?;
+        let updated = keys(&saved_config(&document)?)?;
+        if config
+            .admin_api_key
+            .as_ref()
+            .is_some_and(|admin| updated.contains(admin))
+        {
+            return Err(invalid("调用密钥不能与当前管理密钥相同"));
+        }
+        // Publish only after persistence succeeds, under the configuration lock.
         config.save_document(&document).map_err(storage_error)?;
+        *manager.client_keys.write() = updated;
+        let state = response(&document, config, &manager.client_keys.read())?;
         Ok(state)
     })
 }

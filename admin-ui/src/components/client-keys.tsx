@@ -65,7 +65,7 @@ export function ClientKeysPanel({
       client.setQueryData(['client-keys'], result.state)
       setInput('')
       setCreated(result.key)
-      toast.success('调用密钥已保存，重启服务后可用')
+      toast.success('调用密钥已保存并立即生效')
     } catch (error) {
       failed(error)
     } finally {
@@ -79,7 +79,7 @@ export function ClientKeysPanel({
       const result = await deleteClientKey(deleting.id, data.revision)
       client.setQueryData(['client-keys'], result)
       setDeleting(null)
-      toast.success('已从配置移除，重启服务后停止接受此密钥')
+      toast.success('调用密钥已撤销，新请求立即失效')
     } catch (error) {
       failed(error)
       setDeleting(null)
@@ -144,8 +144,8 @@ export function ClientKeysPanel({
               role="status"
             >
               {data.restartRequired
-                ? '密钥变更已保存，等待服务重启生效。标记为待删除的密钥在重启前仍然有效。'
-                : '当前调用密钥与运行配置一致。新增和删除均在服务重启后生效。'}
+                ? '磁盘配置与当前实例不同，请核对外部修改并重启加载。'
+                : '新增和删除保存成功后立即生效。已开始的请求不会被中止。'}
             </p>
             <div className="space-y-3 rounded-lg border p-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
@@ -190,7 +190,7 @@ export function ClientKeysPanel({
                   id="client-key-help"
                   className="text-xs text-muted-foreground"
                 >
-                  仅支持非空的可打印 ASCII
+                  请使用 32–256 位强随机 ASCII
                   字符，不能含空白或逗号。操作会直接保存，无需点击“保存设置”。
                 </p>
               </div>
@@ -219,10 +219,10 @@ export function ClientKeysPanel({
                         }
                       >
                         {!key.configured
-                          ? '待删除 · 重启生效'
+                          ? '仅当前实例有效'
                           : key.active
                             ? '使用中'
-                            : '待启用 · 重启生效'}
+                            : '尚未加载'}
                       </Badge>
                     </div>
                     <p className="font-mono text-xs text-muted-foreground">
@@ -261,7 +261,7 @@ export function ClientKeysPanel({
           <DialogHeader>
             <DialogTitle>调用密钥已保存</DialogTitle>
             <DialogDescription>
-              完整密钥仅在此处展示一次，请复制后分发给使用者。重启服务后可用。
+              完整密钥仅在此处展示一次，请复制后分发给使用者。当前实例已可用。
             </DialogDescription>
           </DialogHeader>
           <Input
@@ -312,7 +312,7 @@ export function ClientKeysPanel({
             <DialogTitle>删除调用密钥？</DialogTitle>
             <DialogDescription>
               将移除指纹 {deleting?.id.slice(0, 12)}{' '}
-              对应的密钥，重启服务后该密钥将无法调用 API。
+              对应的密钥，保存成功后新请求立即被拒绝；已开始的请求不会被中止。
             </DialogDescription>
           </DialogHeader>
           <DialogFooter>

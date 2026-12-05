@@ -50,3 +50,18 @@ credentials.json
 Dockerfile
 .dockerignore
 docker-compose*.yml
+
+# Private deployment material, including nested copies and backups
+config/
+**/config.json
+**/config.*.json
+**/credentials*.json
+**/*.sqlite3*
+**/*.db-wal
+**/*.db-shm
+**/*.log
+**/*.bak
+**/.env*
+!**/config.example.json
+!**/credentials.example*.json
+!**/.env.example

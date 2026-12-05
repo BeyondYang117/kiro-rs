@@ -627,6 +627,7 @@ pub struct ManagerSnapshot {
 /// 故障统计基于 API 调用结果，而非 Token 刷新结果
 pub struct MultiTokenManager {
     config: Config,
+    pub(crate) client_keys: crate::common::auth::ClientKeys,
     proxy: Option<ProxyConfig>,
     /// 凭据条目列表
     entries: Mutex<Vec<CredentialEntry>>,
@@ -877,7 +878,15 @@ impl MultiTokenManager {
         let waiting_slots = Semaphore::new(config.concurrency.max_waiting);
         let protection_store =
             protection_state::ProtectionStore::open(credentials_path.as_deref())?;
+        let mut initial_keys = Vec::new();
+        for key in config.api_key.iter().chain(config.api_keys.iter()) {
+            if !initial_keys.contains(key) {
+                initial_keys.push(key.clone());
+            }
+        }
+        let client_keys = Arc::new(parking_lot::RwLock::new(initial_keys));
         let manager = Self {
+            client_keys,
             config,
             proxy,
             entries: Mutex::new(entries),
@@ -3371,7 +3380,7 @@ mod tests {
 
     #[cfg(unix)]
     #[test]
-    fn atomic_credentials_write_preserves_symlinks_and_permissions() {
+    fn atomic_credentials_write_preserves_symlinks_and_restricts_permissions() {
         use std::os::unix::fs::{PermissionsExt, symlink};
         let directory = CredentialTestDirectory::new();
         let target = directory.0.join("actual.json");
@@ -3389,7 +3398,7 @@ mod tests {
         assert_eq!(std::fs::read(&target).unwrap(), b"updated");
         assert_eq!(
             std::fs::metadata(&target).unwrap().permissions().mode() & 0o777,
-            0o640
+            0o600
         );
         let new_file = directory.0.join("new.json");
         atomic_write_credentials(&new_file, b"new").unwrap();
@@ -3546,8 +3555,7 @@ mod tests {
     fn mode_changes_preserve_extensions_and_leave_runtime_unchanged_on_failure() {
         let directory = CredentialTestDirectory::new();
         let path = directory.0.join("config.json");
-        let original =
-            r#"{"loadBalancingMode":"priority","custom":{"nested":[1,2]},"apiKey":"keep-me"}"#;
+        let original = r#"{"loadBalancingMode":"priority","custom":{"nested":[1,2]},"apiKey":"keep-me-Q7x9Z2m4N6p8R1s3T5u0VwYz"}"#;
         std::fs::write(&path, original).unwrap();
         let manager =
             MultiTokenManager::new(Config::load(&path).unwrap(), vec![], None, None, false)
@@ -3562,7 +3570,7 @@ mod tests {
         let saved: serde_json::Value =
             serde_json::from_slice(&std::fs::read(&path).unwrap()).unwrap();
         assert_eq!(saved["custom"], serde_json::json!({"nested":[1,2]}));
-        assert_eq!(saved["apiKey"], "keep-me");
+        assert_eq!(saved["apiKey"], "keep-me-Q7x9Z2m4N6p8R1s3T5u0VwYz");
         assert_eq!(
             saved["loadBalancingMode"],
             manager.get_load_balancing_mode()

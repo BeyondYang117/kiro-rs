@@ -30,6 +30,7 @@ impl ProtectionStore {
         options
             .open(&path)
             .with_context(|| format!("无法创建账号保护状态文件: {}", path.display()))?;
+        crate::common::persistence::restrict_sqlite(&path)?;
         let connection = Connection::open(&path)?;
         connection.busy_timeout(StdDuration::from_secs(1))?;
         connection.execute_batch(

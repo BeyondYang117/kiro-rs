@@ -596,6 +596,17 @@ fn database_survives_restart_marks_unfinished_calls_and_keeps_private_permission
     fixture.store.save(&completed).unwrap();
     let running = Record::new("POST", "/v1/messages");
     fixture.store.save(&running).unwrap();
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::PermissionsExt;
+        for suffix in ["", "-wal", "-shm"] {
+            std::fs::set_permissions(
+                format!("{}{suffix}", fixture.path.display()),
+                std::fs::Permissions::from_mode(0o666),
+            )
+            .unwrap();
+        }
+    }
     let reopened = LogStore::open(&fixture.path, 30).unwrap();
     let result = reopened.query(LogQuery::default()).unwrap();
     assert_eq!(result["summary"]["success"], 1);

@@ -37,8 +37,27 @@ const MAX_BODY_SIZE: usize = 50 * 1024 * 1024;
 /// - `extract_thinking`: 是否从非流式响应中提取 thinking 块
 /// - `cc_buffered_stream`: 是否缓冲 Claude Code 流式响应以更正初始 usage
 /// - `force_stream`: 是否强制客户端消息请求使用 SSE
+#[cfg(test)]
 pub fn create_router_with_provider(
     api_keys: impl IntoIterator<Item = impl Into<String>>,
+    kiro_provider: Option<KiroProvider>,
+    extract_thinking: bool,
+    cc_buffered_stream: bool,
+    force_stream: bool,
+) -> Router {
+    create_router_with_shared_keys(
+        std::sync::Arc::new(parking_lot::RwLock::new(
+            api_keys.into_iter().map(Into::into).collect(),
+        )),
+        kiro_provider,
+        extract_thinking,
+        cc_buffered_stream,
+        force_stream,
+    )
+}
+
+pub(crate) fn create_router_with_shared_keys(
+    api_keys: crate::common::auth::ClientKeys,
     kiro_provider: Option<KiroProvider>,
     extract_thinking: bool,
     cc_buffered_stream: bool,
@@ -53,7 +72,8 @@ pub fn create_router_with_provider(
         slots: std::sync::Arc::new(tokio::sync::Semaphore::new(limits.max_concurrent_requests)),
         timeout: std::time::Duration::from_secs(limits.total_timeout_seconds),
     };
-    let mut state = AppState::new(api_keys, extract_thinking);
+    let mut state = AppState::new(Vec::<String>::new(), extract_thinking);
+    state.api_keys = api_keys;
     state.cc_buffered_stream = cc_buffered_stream;
     state.force_stream = force_stream;
     if let Some(provider) = kiro_provider {

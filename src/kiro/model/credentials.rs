@@ -176,6 +176,7 @@ impl CredentialsConfig {
             return Ok(CredentialsConfig::Multiple(vec![]));
         }
 
+        crate::common::persistence::restrict_file(path)?;
         let content = fs::read_to_string(path)?;
 
         // 文件为空时返回空数组
@@ -183,7 +184,8 @@ impl CredentialsConfig {
             return Ok(CredentialsConfig::Multiple(vec![]));
         }
 
-        let config = serde_json::from_str(&content)?;
+        let config =
+            serde_json::from_str(&content).map_err(|_| anyhow::anyhow!("凭据 JSON 格式无效"))?;
         Ok(config)
     }
 
